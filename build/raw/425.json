@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-11-28T02:01:01+01:00",
+ "aggiornato": "2026-12-02T11:16:26+01:00",
  "idgirone": 425,
  "squadre": [
   {
@@ -11,6 +11,10 @@
    "nome": "THE HATEFUL 8"
   },
   {
+   "id": 2540,
+   "nome": "DEAM TEAM"
+  },
+  {
    "id": 2529,
    "nome": "APERITIVO LA CORUNA"
   },
@@ -19,20 +23,16 @@
    "nome": "LEVIX GROUP"
   },
   {
-   "id": 2532,
-   "nome": "NZ"
-  },
-  {
    "id": 2538,
    "nome": "IMPRESA EDILE GAVAGNIN"
   },
   {
-   "id": 2537,
-   "nome": "TATANGALAR"
+   "id": 2532,
+   "nome": "NZ"
   },
   {
-   "id": 2540,
-   "nome": "DEAM TEAM"
+   "id": 2537,
+   "nome": "TATANGALAR"
   },
   {
    "id": 2535,
@@ -88,9 +88,22 @@
     "dr": 7
    },
    {
+    "squadraId": 2540,
+    "nome": "DEAM TEAM",
+    "pos": 3,
+    "pt": 19,
+    "g": 12,
+    "v": 6,
+    "n": 1,
+    "p": 5,
+    "gf": 33,
+    "gs": 31,
+    "dr": 2
+   },
+   {
     "squadraId": 2529,
     "nome": "APERITIVO LA CORUNA",
-    "pos": 3,
+    "pos": 4,
     "pt": 18,
     "g": 10,
     "v": 5,
@@ -103,7 +116,7 @@
    {
     "squadraId": 2533,
     "nome": "LEVIX GROUP",
-    "pos": 4,
+    "pos": 5,
     "pt": 18,
     "g": 11,
     "v": 6,
@@ -112,19 +125,6 @@
     "gf": 42,
     "gs": 42,
     "dr": 0
-   },
-   {
-    "squadraId": 2532,
-    "nome": "NZ",
-    "pos": 5,
-    "pt": 17,
-    "g": 10,
-    "v": 5,
-    "n": 2,
-    "p": 3,
-    "gf": 35,
-    "gs": 24,
-    "dr": 11
    },
    {
     "squadraId": 2538,
@@ -140,9 +140,22 @@
     "dr": 9
    },
    {
+    "squadraId": 2532,
+    "nome": "NZ",
+    "pos": 7,
+    "pt": 17,
+    "g": 11,
+    "v": 5,
+    "n": 2,
+    "p": 4,
+    "gf": 36,
+    "gs": 29,
+    "dr": 7
+   },
+   {
     "squadraId": 2537,
     "nome": "TATANGALAR",
-    "pos": 7,
+    "pos": 8,
     "pt": 16,
     "g": 10,
     "v": 5,
@@ -151,19 +164,6 @@
     "gf": 33,
     "gs": 34,
     "dr": -1
-   },
-   {
-    "squadraId": 2540,
-    "nome": "DEAM TEAM",
-    "pos": 8,
-    "pt": 16,
-    "g": 11,
-    "v": 5,
-    "n": 1,
-    "p": 5,
-    "gf": 28,
-    "gs": 30,
-    "dr": -2
    },
    {
     "squadraId": 2535,
@@ -195,26 +195,26 @@
     "squadraId": 2531,
     "nome": "VENICE OUD",
     "pos": 11,
-    "pt": 7,
-    "g": 10,
+    "pt": 8,
+    "g": 11,
     "v": 2,
-    "n": 1,
+    "n": 2,
     "p": 7,
-    "gf": 25,
-    "gs": 42,
+    "gf": 27,
+    "gs": 44,
     "dr": -17
    },
    {
     "squadraId": 2536,
     "nome": "F.C. PETTIMORTO",
     "pos": 12,
-    "pt": 7,
-    "g": 10,
+    "pt": 8,
+    "g": 11,
     "v": 2,
-    "n": 1,
+    "n": 2,
     "p": 7,
-    "gf": 16,
-    "gs": 35,
+    "gf": 18,
+    "gs": 37,
     "dr": -19
    },
    {
@@ -1177,9 +1177,9 @@
    "ora": "20:30",
    "casaId": 2536,
    "ospiteId": 2531,
-   "golCasa": null,
-   "golOspite": null,
-   "giocata": false,
+   "golCasa": 2,
+   "golOspite": 2,
+   "giocata": true,
    "tavolino": false
   },
   {
@@ -1189,9 +1189,9 @@
    "ora": "21:30",
    "casaId": 2532,
    "ospiteId": 2540,
-   "golCasa": null,
-   "golOspite": null,
-   "giocata": false,
+   "golCasa": 1,
+   "golOspite": 5,
+   "giocata": true,
    "tavolino": false
   },
   {
@@ -15873,6 +15873,398 @@
    "migliore": {
     "squadraId": 2531,
     "nome": "TENDERINI LORENZO"
+   },
+   "completo": true
+  },
+  "14781": {
+   "marcatori": [
+    {
+     "squadraId": 2536,
+     "nome": "PAGAN RICCARDO",
+     "minuto": 21
+    },
+    {
+     "squadraId": 2536,
+     "nome": "DAMIANI GABRIEL",
+     "minuto": 32
+    },
+    {
+     "squadraId": 2531,
+     "nome": "STEVANATO DAVIDE",
+     "minuto": 13
+    },
+    {
+     "squadraId": 2531,
+     "nome": "CABIANCA ANDREA",
+     "minuto": 45
+    }
+   ],
+   "formazioni": [
+    {
+     "squadraId": 2536,
+     "nome": "BENIAMIN TOMMASO",
+     "numero": 1,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2531,
+     "nome": "TENDERINI LORENZO",
+     "numero": 1,
+     "voto": 6.5,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2536,
+     "nome": "CECCHINATO MATTIA",
+     "numero": 2,
+     "voto": null,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2531,
+     "nome": "MARANI ANDREA",
+     "numero": 2,
+     "voto": 6.5,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2536,
+     "nome": "VANIN GABRIEL",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2531,
+     "nome": "TREVISAN JACOPO",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2536,
+     "nome": "PENSO ROCCO",
+     "numero": 4,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2531,
+     "nome": "CABIANCA ANDREA",
+     "numero": 4,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2536,
+     "nome": "BENEDETTI RICCARDO",
+     "numero": 5,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2531,
+     "nome": "ZAMATTIO FILIPPO",
+     "numero": 5,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2536,
+     "nome": "PAGAN RICCARDO",
+     "numero": 6,
+     "voto": 6.5,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2531,
+     "nome": "STEVANATO DAVIDE",
+     "numero": 6,
+     "voto": 6.5,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2536,
+     "nome": "SEMENZATO GABRIELE",
+     "numero": 7,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2531,
+     "nome": "THIANDOUME PAPA MAMODOU",
+     "numero": 7,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2536,
+     "nome": "MANTOAN JACOPO",
+     "numero": 8,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2531,
+     "nome": "PASQUALETTO LORENZO",
+     "numero": 8,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2536,
+     "nome": "DAMIANI GABRIEL",
+     "numero": 9,
+     "voto": 7.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2531,
+     "nome": "ANATRA' STEFANO",
+     "numero": 9,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2536,
+     "nome": "TREVISAN MATTEO",
+     "numero": 10,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    }
+   ],
+   "migliore": {
+    "squadraId": 2536,
+    "nome": "DAMIANI GABRIEL"
+   },
+   "completo": true
+  },
+  "14783": {
+   "marcatori": [
+    {
+     "squadraId": 2532,
+     "nome": "ABDOU AZIZ DIOP",
+     "minuto": 39
+    },
+    {
+     "squadraId": 2540,
+     "nome": "GRANDESSO GIOVANNI",
+     "minuto": 16
+    },
+    {
+     "squadraId": 2540,
+     "nome": "BELLATO MARCELLO",
+     "minuto": 21
+    },
+    {
+     "squadraId": 2540,
+     "nome": "ROSSI THOMAS",
+     "minuto": 31
+    },
+    {
+     "squadraId": 2540,
+     "nome": "ORSENO DOMENICO",
+     "minuto": 36
+    },
+    {
+     "squadraId": 2540,
+     "nome": "GRANDESSO GIOVANNI",
+     "minuto": 47
+    }
+   ],
+   "formazioni": [
+    {
+     "squadraId": 2532,
+     "nome": "TIDIANE MBAYE CHEJKH",
+     "numero": 1,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2540,
+     "nome": "BULLO BUSTERO DIEGO",
+     "numero": 1,
+     "voto": 6.5,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2532,
+     "nome": "PESCE GIANLUCA",
+     "numero": 2,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2540,
+     "nome": "GRANDESSO GIOVANNI",
+     "numero": 2,
+     "voto": 6.5,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2532,
+     "nome": "ZENNARO CHRISTIAN",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2540,
+     "nome": "GIACOMELLO TOMMASO",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2532,
+     "nome": "BRODELLA ANTONIO",
+     "numero": 4,
+     "voto": null,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2540,
+     "nome": "ORSENO DOMENICO",
+     "numero": 4,
+     "voto": null,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2532,
+     "nome": "SIFFANO PIETRO",
+     "numero": 5,
+     "voto": null,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2540,
+     "nome": "BELLATO MARCELLO",
+     "numero": 5,
+     "voto": null,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2532,
+     "nome": "PARISE LORENZO",
+     "numero": 6,
+     "voto": null,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2540,
+     "nome": "ARNOLDO TOMMASO",
+     "numero": 6,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2532,
+     "nome": "MANZAN ALESSANDRO",
+     "numero": 7,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2540,
+     "nome": "ROSSI THOMAS",
+     "numero": 7,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2532,
+     "nome": "CHINELLATO SAMUELE",
+     "numero": 8,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2540,
+     "nome": "LAZZARI NICOLO'",
+     "numero": 8,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2532,
+     "nome": "ABDOU AZIZ DIOP",
+     "numero": 9,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2540,
+     "nome": "VISENTIN SIMONE",
+     "numero": 9,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2540,
+     "nome": "RALLO LEONARDO",
+     "numero": 10,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2540,
+     "nome": "DALLA FRANCESCA LORENZO",
+     "numero": 11,
+     "voto": 6.5,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2540,
+     "nome": "BOUFERCH MOHAMED",
+     "numero": 12,
+     "voto": null,
+     "ammonito": true,
+     "espulso": false
+    }
+   ],
+   "migliore": {
+    "squadraId": 2540,
+    "nome": "BULLO BUSTERO DIEGO"
    },
    "completo": true
   }
