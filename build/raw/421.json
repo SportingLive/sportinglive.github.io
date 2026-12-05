@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-04T09:53:24+01:00",
+ "aggiornato": "2026-12-05T13:59:25+01:00",
  "idgirone": 421,
  "squadre": [
   {
@@ -39,12 +39,12 @@
    "nome": "F.C. AMICONI"
   },
   {
-   "id": 2485,
-   "nome": "6 GOMME SCORZE"
-  },
-  {
    "id": 2481,
    "nome": "MCONOR PUB"
+  },
+  {
+   "id": 2485,
+   "nome": "6 GOMME SCORZE"
   },
   {
    "id": 2477,
@@ -131,13 +131,13 @@
     "nome": "GOC FELLAS",
     "pos": 6,
     "pt": 18,
-    "g": 11,
+    "g": 12,
     "v": 5,
     "n": 3,
-    "p": 3,
-    "gf": 35,
-    "gs": 33,
-    "dr": 2
+    "p": 4,
+    "gf": 39,
+    "gs": 39,
+    "dr": 0
    },
    {
     "squadraId": 2484,
@@ -179,9 +179,22 @@
     "dr": 4
    },
    {
+    "squadraId": 2481,
+    "nome": "MCONOR PUB",
+    "pos": 10,
+    "pt": 13,
+    "g": 11,
+    "v": 4,
+    "n": 1,
+    "p": 6,
+    "gf": 33,
+    "gs": 35,
+    "dr": -2
+   },
+   {
     "squadraId": 2485,
     "nome": "6 GOMME SCORZE",
-    "pos": 10,
+    "pos": 11,
     "pt": 12,
     "g": 10,
     "v": 3,
@@ -190,19 +203,6 @@
     "gf": 28,
     "gs": 25,
     "dr": 3
-   },
-   {
-    "squadraId": 2481,
-    "nome": "MCONOR PUB",
-    "pos": 11,
-    "pt": 10,
-    "g": 10,
-    "v": 3,
-    "n": 1,
-    "p": 6,
-    "gf": 27,
-    "gs": 31,
-    "dr": -4
    },
    {
     "squadraId": 2477,
@@ -1249,9 +1249,9 @@
    "ora": "20:30",
    "casaId": 2481,
    "ospiteId": 2489,
-   "golCasa": null,
-   "golOspite": null,
-   "giocata": false,
+   "golCasa": 6,
+   "golOspite": 4,
+   "giocata": true,
    "tavolino": false
   },
   {
@@ -18052,6 +18052,203 @@
    "migliore": {
     "squadraId": 2485,
     "nome": "TRAPANI ANTONIO"
+   },
+   "completo": true
+  },
+  "14249": {
+   "marcatori": [
+    {
+     "squadraId": 2481,
+     "nome": "GIAMMARCO NICOLO'",
+     "minuto": 7
+    },
+    {
+     "squadraId": 2481,
+     "nome": "POLO GIOVANNI",
+     "minuto": 13
+    },
+    {
+     "squadraId": 2481,
+     "nome": "SPONCHIADO MATTIA",
+     "minuto": 21
+    },
+    {
+     "squadraId": 2481,
+     "nome": "POLO GIOVANNI",
+     "minuto": 22
+    },
+    {
+     "squadraId": 2481,
+     "nome": "POLO GIOVANNI",
+     "minuto": 31
+    },
+    {
+     "squadraId": 2481,
+     "nome": "POLO GIOVANNI",
+     "minuto": 41
+    },
+    {
+     "squadraId": 2489,
+     "nome": "GALLO ALESSANDRO",
+     "minuto": 11
+    },
+    {
+     "squadraId": 2489,
+     "nome": "VINCHIERUTI ANDREA",
+     "minuto": 22
+    },
+    {
+     "squadraId": 2489,
+     "nome": "GALLO ALESSANDRO",
+     "minuto": 33
+    },
+    {
+     "squadraId": 2489,
+     "nome": "VINCHIERUTI ANDREA",
+     "minuto": 44
+    }
+   ],
+   "formazioni": [
+    {
+     "squadraId": 2481,
+     "nome": "BOARETTO MATTIA",
+     "numero": 1,
+     "voto": 7.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2489,
+     "nome": "CAMPAGNARO ANDREA",
+     "numero": 1,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2481,
+     "nome": "PADOVANI JACOPO",
+     "numero": 2,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2489,
+     "nome": "VIVIAN RICCARDO",
+     "numero": 2,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2481,
+     "nome": "CALZA MATTEO",
+     "numero": 3,
+     "voto": 7.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2489,
+     "nome": "PENZO ANDREA",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2481,
+     "nome": "BRIKI ANIS",
+     "numero": 4,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2489,
+     "nome": "CRESCENTINI MARCO",
+     "numero": 4,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2481,
+     "nome": "SPONCHIADO MATTIA",
+     "numero": 5,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2489,
+     "nome": "GALLO ALESSANDRO",
+     "numero": 5,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2481,
+     "nome": "POSSAMAI MATTEO",
+     "numero": 6,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2489,
+     "nome": "TRIBOLI MATTEO",
+     "numero": 6,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2481,
+     "nome": "POLO GIOVANNI",
+     "numero": 7,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2489,
+     "nome": "PISELLI ALESSANDRO",
+     "numero": 7,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2481,
+     "nome": "GIAMMARCO NICOLO'",
+     "numero": 8,
+     "voto": 7.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2489,
+     "nome": "SCORZATO TOMMASO",
+     "numero": 8,
+     "voto": 7.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2489,
+     "nome": "VINCHIERUTI ANDREA",
+     "numero": 9,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    }
+   ],
+   "migliore": {
+    "squadraId": 2481,
+    "nome": "BOARETTO MATTIA"
    },
    "completo": true
   }
