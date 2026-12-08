@@ -3,7 +3,7 @@ import { stemmaHTML } from '../stemma.js';
 import { gironi } from '../contesto.js';
 import { leggiPreferiti } from '../preferiti.js';
 import { inArchivio } from '../archivio.js';
-import { stellaHTML, collegaStelle, card } from './comuni.js';
+import { stellaHTML, collegaStelle, card, stellaTesto } from './comuni.js';
 
 // "Le mie squadre": tutte le squadre per girone, con la stellina accanto al nome (piena = preferita).
 const squadreDi = (indice, slug) => indice.squadre
@@ -16,7 +16,7 @@ const riga = (s) => `<div class="riga-pref" data-nome="${esc(s.nome.toLowerCase(
 
 function riepilogo(indice) {
   const pref = leggiPreferiti();
-  if (!pref.length) return '<p class="muto">Nessuna squadra scelta. Tocca la ☆ accanto al nome: diventa piena e la squadra è tra le tue preferite.</p>';
+  if (!pref.length) return `<p class="muto">Nessuna squadra scelta. Tocca la ${stellaTesto} accanto al nome: diventa piena e la squadra è tra le tue preferite.</p>`;
   const nomi = pref.map(id => indice.squadre.find(s => s.id === id)).filter(Boolean);
   return `<p class="muto">${nomi.length === 1 ? 'La tua squadra' : `Le tue ${nomi.length} squadre`}, in cima alla pagina Partite:</p>
     <div class="pref-scelte">${nomi.map(s => `<span class="pref-scelta">${stemmaHTML(s, 24)}${esc(s.nome)}</span>`).join('')}</div>`;

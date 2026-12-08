@@ -3,7 +3,7 @@ import { timelineMarcatori, formazioniAffiancate, slugGiocatore } from '../tabel
 import { stemmaHTML } from '../stemma.js';
 import { inArchivio } from '../archivio.js';
 import { condividiHTML, collegaCondividi, datiCondivisione } from './condividi.js';
-import { stellaHTML, collegaStelle, card, vuoto, heroHTML, squadraDa } from './comuni.js';
+import { stellaHTML, collegaStelle, iconaPallone, card, vuoto, heroHTML, squadraDa } from './comuni.js';
 import { barreConfrontoHTML, righeConfrontoPartita } from '../grafici/confronto.js';
 
 let tab = 'riepilogo';
@@ -47,7 +47,7 @@ function riepilogo(p, nomi) {
   if (!t) return vuoto(p.giocata ? 'Tabellino non ancora pubblicato.' : 'La partita non è ancora stata giocata.') + confrontoCard(p) + precedenti(p, nomi);
   const tl = timelineMarcatori(t, p.casa.id);
   return `<section class="card">
-    ${tl.length ? `<ul class="timeline">${tl.map(m => `<li class="${m.lato}"><span class="min">${m.minuto}'</span><span class="pallone" aria-hidden="true">⚽</span>${nomeLink(t, m.lato === 'casa' ? p.casa.id : p.ospite.id, m.nome)}</li>`).join('')}</ul>` : '<p class="muto">Nessun marcatore registrato.</p>'}
+    ${tl.length ? `<ul class="timeline">${tl.map(m => `<li class="${m.lato}"><span class="min">${m.minuto}'</span><span class="pallone" aria-hidden="true">${iconaPallone}</span>${nomeLink(t, m.lato === 'casa' ? p.casa.id : p.ospite.id, m.nome)}</li>`).join('')}</ul>` : '<p class="muto">Nessun marcatore registrato.</p>'}
     ${t.migliore && t.migliore.squadraId != null ? `<p class="mvp"><span class="badge">★ MVP</span>${nomeLink(t, t.migliore.squadraId, t.migliore.nome)}</p>` : ''}
   </section>${confrontoCard(p)}${precedenti(p, nomi)}`;
 }

@@ -4,7 +4,7 @@ import { leggiPreferiti } from '../preferiti.js';
 import { stemmaHTML } from '../stemma.js';
 import { TUTTI, leggiGirone, gironi, gironiVisibili } from '../contesto.js';
 import { capolista, capocannoniere, ultimaGiornata, gironiDaIniziare } from '../evidenza.js';
-import { rigaPartita, collegaStelle, nomeSquadra, squadraDa, card, vuoto } from './comuni.js';
+import { rigaPartita, collegaStelle, stellaTesto, nomeSquadra, squadraDa, card, vuoto } from './comuni.js';
 import { inArchivio } from '../archivio.js';
 import { barraContesto, collegaContesto, categorieHTML, collegaCategorie } from './contesto-ui.js';
 
@@ -26,7 +26,7 @@ function selettoreGiorno(giorni, giorno, oggi, haDaDefinire) {
 function bloccoPreferite(indice, partite, oggi) {
   if (inArchivio()) return '';
   const pref = leggiPreferiti();
-  if (!pref.length) return '<a class="suggerimento" href="#/preferite"><span>Tocca la ☆ accanto a una squadra per seguirla: la ritrovi qui in cima.</span><b>Scegli le tue squadre</b></a>';
+  if (!pref.length) return `<a class="suggerimento" href="#/preferite"><span>Tocca la ${stellaTesto} accanto a una squadra per seguirla: la ritrovi qui in cima.</span><b>Scegli le tue squadre</b></a>`;
   const r = partitePreferite(indice.partite, pref, oggi);
   if (!r.length) return '';
   return card('', `<div class="mie-testa"><h3>Le mie squadre</h3><a href="#/preferite" class="link-tap">Modifica</a></div>` + r.map(x => `<div class="mia">

@@ -12,7 +12,7 @@ function passo1() {
   return schermo('premiazione', 1, `
     <img src="icons/icon.svg" alt="" width="64" height="64">
     <h1>Sporting <b>Live</b></h1>
-    <p>Risultati e classifiche di tutti i campionati dello Sporting Club Mestre, aggiornati ogni sera.</p>
+    <p>Risultati e classifiche di tutti i campionati dello Sporting Club Mestre, aggiornati più volte al giorno.</p>
     <ul class="intro-cosa">
       <li><b>Partite</b> del giorno con i risultati e i marcatori</li>
       <li><b>Classifiche</b> e calendario di ogni girone</li>

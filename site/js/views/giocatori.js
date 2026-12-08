@@ -9,7 +9,6 @@ let tab = 'marcatori';
 const VALORE = { marcatori: (g) => g.gol, voti: (g) => g.votoMedio, mvp: (g) => g.mvp };
 const UNITA = { marcatori: 'gol', voti: 'media', mvp: 'premi' };
 const NOTE = { voti: 'Almeno 3 voti.', marcatori: '', mvp: 'Premi "migliore in campo".' };
-const MEDAGLIE = ['🥇', '🥈', '🥉'];
 
 export async function render({ indice, rotta, carica }) {
   const lista = gironi(indice);
@@ -23,8 +22,8 @@ export async function render({ indice, rotta, carica }) {
       <div class="contesto-riga">${barraContesto(indice, { mostrato: slug })}</div>
       <h1>Giocatori</h1><p class="sotto">${esc(g.campionato.nome)} · ${esc(g.nome)}</p>` })}
     <div class="segmenti">${[['marcatori', 'Gol'], ['voti', 'Voti'], ['mvp', 'MVP']].map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'attivo' : ''}">${l}</button>`).join('')}</div>
-    ${righe.length ? `<section class="card piena">${righe.map((r, i) => `<a class="riga-gioc" href="#/giocatore/${esc(r.slug)}">
-        <span class="pos">${i < 3 ? MEDAGLIE[i] : i + 1}</span>${stemmaHTML(squadraDa(indice, r.squadraId), 32)}
+    ${righe.length ? `<section class="card piena">${righe.map((r, i) => `<a class="riga-gioc${VALORE[tab](r) === VALORE[tab](righe[0]) ? ' primo' : ''}" href="#/giocatore/${esc(r.slug)}">
+        <span class="pos">${i + 1}</span>${stemmaHTML(squadraDa(indice, r.squadraId), 32)}
         <span class="chi"><b>${esc(r.nome)}</b><small>${esc(nomeSquadra(indice, r.squadraId))} · ${r.presenze} pres.</small></span>
         <span class="valore">${VALORE[tab](r)} <span class="sr">${UNITA[tab]}</span></span></a>`).join('')}</section>
       ${NOTE[tab] ? `<p class="muto centro">${NOTE[tab]}</p>` : ''}` : vuoto('Nessun dato: le statistiche compaiono dopo le prime partite con tabellino.')}`;

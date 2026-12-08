@@ -4,6 +4,8 @@ import { èPreferita, togglePreferito } from '../preferiti.js';
 import { inArchivio } from '../archivio.js';
 
 export const iconaStella = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.7 5.9 21.1l1.4-6.8L2.2 9.6l6.9-.8z"/></svg>';
+export const stellaTesto = `<span class="stella-testo" role="img" aria-label="stellina">${iconaStella}</span>`;
+export const iconaPallone = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8l3.4 2.5-1.3 4h-4.2l-1.3-4zM12 8V3.5M15.4 10.5l4.1-1.4M14.1 14.5l2.6 3.6M9.9 14.5l-2.6 3.6M8.6 10.5L4.5 9.1"/></svg>';
 // In archivio le stelline non si mostrano: i preferiti valgono solo per la stagione corrente.
 export const stellaHTML = (id, nome, attiva = èPreferita(id)) => inArchivio() ? '' : `<button class="stella ${attiva ? 'attiva' : ''}" data-squadra="${id}" aria-label="Preferita: ${esc(nome)}" aria-pressed="${attiva}">${iconaStella}</button>`;
 export function collegaStelle(root, onToggle) {
