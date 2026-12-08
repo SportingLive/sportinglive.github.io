@@ -24,20 +24,23 @@ export function squadraDa(indice, id) {
   const s = indice.squadre.find(x => x.id === id);
   return s ? { id: s.id, nome: s.nome, stemma: !!s.stemma } : { id, nome: '?', stemma: false };
 }
-export const heroHTML = ({ foto = 'campo', classe = '', contenuto = '' }) =>
-  `<section class="hero ${classe}"><img class="sfondo-foto" src="img/foto/${foto}.jpg" alt="" aria-hidden="true" decoding="async">${contenuto}</section>`;
+// Intestazione di pagina: niente foto dietro (la foto vera sta nell'introduzione e in Info).
+export const heroHTML = ({ classe = '', contenuto = '' }) => `<section class="intest ${classe}">${contenuto}</section>`;
+// Numero che scorre fino al valore alla prima vista (vedi moto.js); il testo è già quello giusto senza JS.
+export const contaHTML = (n) => (Number.isInteger(Number(n)) && String(n).trim() !== '' ? `<span data-conta="${Number(n)}">${Number(n)}</span>` : esc(n));
 export const nomeSquadra = (indice, id) => (indice.squadre.find(s => s.id === id) || { nome: '?' }).nome;
 export const card = (titolo, corpo, cls = '') => `<section class="card ${cls}">${titolo ? `<h3>${esc(titolo)}</h3>` : ''}${corpo}</section>`;
 export const vuoto = (msg) => `<p class="vuoto">${esc(msg)}</p>`;
 export const linkSquadra = (indice, id) => `<a href="#/squadra/${id}" class="sq">${esc(nomeSquadra(indice, id))}</a>`;
 
 // Riga partita "da tabellone": a sinistra stato (orario, Finale, data), poi le due squadre una sotto l'altra con i gol accanto.
+// Niente stelline qui: si scelgono in "Le mie squadre" e nella pagina della squadra; la preferita resta evidenziata.
 export function rigaPartita(p, indice, { evidenzia = false, mostraData = false } = {}) {
   const casaPref = èPreferita(p.casaId), ospPref = èPreferita(p.ospiteId);
   const g = p.giocata, gc = Number(p.golCasa), go = Number(p.golOspite);
   const data = mostraData ? `<small>${esc(p.data ? p.data.slice(8, 10) + '/' + p.data.slice(5, 7) : 'n.d.')}</small>` : '';
   const stato = g ? `${data}<span class="fin">${p.tavolino ? 'Tav.' : 'Finale'}</span>` : `${data}<span class="ora">${esc(p.ora || '--:--')}</span>`;
-  const lato = (id, pref, gol, vince) => `<div class="riga ${pref ? 'pref' : ''} ${g && vince ? 'vince' : ''}">${stellaHTML(id, nomeSquadra(indice, id), pref)}${stemmaHTML(squadraDa(indice, id), 24)}<span class="nome-sq">${esc(nomeSquadra(indice, id))}</span>${g ? `<b class="gol">${esc(gol)}</b>` : ''}</div>`;
+  const lato = (id, pref, gol, vince) => `<div class="riga ${pref ? 'pref' : ''} ${g && vince ? 'vince' : ''}">${stemmaHTML(squadraDa(indice, id), 24)}<span class="nome-sq">${esc(nomeSquadra(indice, id))}</span>${g ? `<b class="gol">${esc(gol)}</b>` : ''}</div>`;
   return `<div class="partita ${p.tavolino ? 'tavolino' : ''} ${g ? 'giocata' : ''} ${evidenzia && g ? 'evid' : ''}">
     <a class="partita-link" href="#/partita/${p.id}" aria-label="Partita: ${esc(nomeSquadra(indice, p.casaId))} - ${esc(nomeSquadra(indice, p.ospiteId))}${g ? ` ${gc}-${go}` : ''}"></a>
     <div class="quando">${stato}</div>

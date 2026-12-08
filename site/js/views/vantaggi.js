@@ -28,7 +28,7 @@ function offerta(o) {
 
 export async function render({ vantaggi }) {
   const offerte = (vantaggi && vantaggi.offerte) || [];
-  const hero = heroHTML({ foto: 'campo', contenuto: '<h1>Vantaggi</h1><p class="sotto">Sconti e iniziative dei partner per chi gioca nei campionati.</p>' });
+  const hero = heroHTML({ contenuto: '<h1>Vantaggi</h1><p class="sotto">Sconti e iniziative dei partner per chi gioca nei campionati</p>' });
   if (!offerte.length) return `${hero}${card('', '<p class="muto">Presto qui sconti e iniziative dei partner per chi gioca nei campionati.</p>')}`;
   return hero + offerte.map(offerta).join('');
 }

@@ -17,6 +17,7 @@ import * as vantaggiVista from './views/vantaggi.js';
 import { conta, leggiProvenienza } from './visite.js';
 import { introDaMostrare, azzeraSceltaArchivio, fotografiaContesto, ripristinaContesto } from './contesto.js';
 import { passoDa, madre, mostraIndietro } from './indietro.js';
+import { entrata, indicatori, contatori } from './moto.js';
 
 const VISTE = { partite, partita, classifiche, squadra, giocatori, giocatore, info, intro, preferite, cerca: cercaVista, vantaggi: vantaggiVista };
 const TAB = [['partite', 'Partite', 'M4 4h16v16H4z M4 9h16 M9 4v16'], ['classifiche', 'Classifiche', 'M5 20h14 M8 20V10 M12 20V4 M16 20v-7'],
@@ -150,6 +151,9 @@ export async function render() {
     if (id !== renderId) return;
     main.innerHTML = html;
     if (vista.dopo) vista.dopo(ctx, main);
+    if (!vista.entrataPropria) entrata(main);
+    indicatori(main);
+    contatori(main);
     history.replaceState({ ...stato, sl: passo, contesto: fotografiaContesto(idx) }, '');
     conta(rotta, indice.config);
   } catch (e) {

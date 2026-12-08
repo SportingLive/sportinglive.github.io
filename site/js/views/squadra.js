@@ -6,7 +6,8 @@ import { barreConfrontoHTML } from '../grafici/confronto.js';
 import { stemmaHTML } from '../stemma.js';
 import { inArchivio } from '../archivio.js';
 import { condividiHTML, collegaCondividi, datiCondivisione } from './condividi.js';
-import { stellaHTML, collegaStelle, card, vuoto, heroHTML, squadraDa } from './comuni.js';
+import { stellaHTML, collegaStelle, card, vuoto, heroHTML, squadraDa, contaHTML } from './comuni.js';
+import { cambioScheda } from '../moto.js';
 
 let tab = 'risultati';
 let ultimaId = null;
@@ -48,7 +49,7 @@ function andamento(s, nSquadre) {
 function statistiche(s, nSquadre) {
   const st = s.stat;
   if (!st.g) return vuoto('Le statistiche compaiono dopo la prima partita.');
-  const blocco = (t, x) => `<div class="stat"><small>${t}</small><b>${x}</b></div>`;
+  const blocco = (t, x) => `<div class="stat"><small>${t}</small><b>${typeof x === 'number' ? contaHTML(x) : x}</b></div>`;
   const gol = graficoGolSVG(s.partite);
   const m = s.mediaGirone, r = s.riga;
   const media = m && r && r.g ? barreConfrontoHTML([
@@ -59,7 +60,7 @@ function statistiche(s, nSquadre) {
     ${gol ? card('Gol per giornata', `${gol}<p class="muto grafico-nota">Sopra i gol fatti (colore = risultato), sotto i gol subiti</p>`) : ''}
     ${card('Rendimento', `${ciambellaHTML(st)}<div class="stat-griglia">
       ${blocco('Giocate', st.g)}${blocco('Vinte', st.v)}${blocco('Pari', st.n)}${blocco('Perse', st.p)}
-      ${blocco('Gol fatti', `${st.gf} <small>(${st.mediaGf}/partita)</small>`)}${blocco('Gol subiti', `${st.gs} <small>(${st.mediaGs}/partita)</small>`)}
+      ${blocco('Gol fatti', `${contaHTML(st.gf)} <small>(${st.mediaGf}/partita)</small>`)}${blocco('Gol subiti', `${contaHTML(st.gs)} <small>(${st.mediaGs}/partita)</small>`)}
     </div>`)}
     ${media ? card('Rispetto alla media del girone', media) : ''}
     ${card('Forma e serie', `<p>Ultime partite: ${formaHTML(s.forma)}</p>${st.serie ? `<p class="muto">Serie in corso: ${st.serie.n} ${({ V: 'vittorie', N: 'pareggi', P: 'sconfitte' })[st.serie.tipo]} di fila</p>` : ''}`)}`;
@@ -82,18 +83,18 @@ export async function render({ indice, rotta, carica, madre }) {
   if (s.id !== ultimaId) { tab = 'risultati'; ultimaId = s.id; }
   dati = datiCondivisione('squadra', s, indice.sito, location.href, inArchivio());
   const corpo = tab === 'rosa' ? rosa(s) : tab === 'statistiche' ? statistiche(s, (indice.squadre || []).filter(q => q.girone === s.girone.slug && String(q.nome).trim().toUpperCase() !== 'RIPOSO').length) : risultati(s, indice);
-  return `${heroHTML({ foto: 'campo', classe: 'hero-squadra-box', contenuto: `
+  return `${heroHTML({ classe: 'intest-squadra', contenuto: `
       <div class="hero-squadra">${stemmaHTML({ id: s.id, nome: s.nome, stemma: s.stemma }, 72)}
         <div><h1>${esc(s.nome)}</h1><p class="sotto"><a href="#/classifiche/${esc(s.girone.slug)}">${esc(s.girone.nome)}</a>${s.pos ? ` · <span class="nw">${s.pos}º posto</span> · <span class="nw">${s.riga.pt} pt</span>` : ''}</p>
         <p class="sotto">${formaHTML(s.forma)}</p></div>
         ${condividiHTML()}${stellaHTML(s.id, s.nome)}</div>` })}
     ${ancheIn(s)}
-    <div class="tabs">${[['risultati', 'Risultati'], ['rosa', 'Rosa'], ['statistiche', 'Statistiche']].map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'attivo' : ''}">${l}</button>`).join('')}</div>
+    <div class="tabs" data-indicatore="schede-squadra">${[['risultati', 'Risultati'], ['rosa', 'Rosa'], ['statistiche', 'Statistiche']].map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'attivo' : ''}" aria-pressed="${tab === k}">${l}</button>`).join('')}</div>
     ${corpo}`;
 }
 
 export function dopo(ctx, root) {
-  root.querySelectorAll('.tabs button').forEach(b => { b.onclick = async () => { tab = b.dataset.tab; root.innerHTML = await render(ctx); dopo(ctx, root); }; });
+  root.querySelectorAll('.tabs button').forEach(b => { b.onclick = async () => { if (tab === b.dataset.tab) return; tab = b.dataset.tab; root.innerHTML = await render(ctx); dopo(ctx, root); cambioScheda(root); }; });
   root.querySelectorAll('tr[data-slug]').forEach(tr => { tr.onclick = () => ctx.naviga(`#/giocatore/${tr.dataset.slug}`); });
   collegaCondividi(root, dati);
   collegaStelle(root, async () => { root.innerHTML = await render(ctx); dopo(ctx, root); });

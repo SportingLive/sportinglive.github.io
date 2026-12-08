@@ -23,7 +23,7 @@ function risultatiHTML(indice, dati, q) {
 
 export async function render({ rotta }) {
   const q = rotta.params[0] || '';
-  return `${heroHTML({ foto: 'campo', classe: 'hero-cerca', contenuto: `
+  return `${heroHTML({ classe: 'intest-cerca', contenuto: `
     <input type="search" class="campo-cerca" aria-label="Cerca squadra o giocatore" placeholder="Cerca squadra o giocatore" value="${esc(q)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">` })}
     <div id="risultati-cerca" aria-live="polite"></div>`;
 }

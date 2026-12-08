@@ -2,7 +2,8 @@ import { esc } from '../util.js';
 import { stemmaHTML } from '../stemma.js';
 import { gironi, impostaGirone, risolviGirone } from '../contesto.js';
 import { nomeSquadra, squadraDa, vuoto, heroHTML } from './comuni.js';
-import { barraContesto, collegaContesto } from './contesto-ui.js';
+import { titoloContesto, collegaContesto } from './contesto-ui.js';
+import { cambioScheda } from '../moto.js';
 
 const TAB = ['marcatori', 'voti', 'mvp'];
 let tab = 'marcatori';
@@ -18,10 +19,8 @@ export async function render({ indice, rotta, carica }) {
   const g = await carica(`girone/${slug}.json`);
   if (!TAB.includes(tab)) tab = 'marcatori';   // es. 'fairplay' di versioni precedenti
   const righe = (g.giocatori || {})[tab] || [];
-  return `${heroHTML({ foto: 'premiazione', classe: 'hero-giocatori', contenuto: `
-      <div class="contesto-riga">${barraContesto(indice, { mostrato: slug })}</div>
-      <h1>Giocatori</h1><p class="sotto">${esc(g.campionato.nome)} · ${esc(g.nome)}</p>` })}
-    <div class="segmenti">${[['marcatori', 'Gol'], ['voti', 'Voti'], ['mvp', 'MVP']].map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'attivo' : ''}">${l}</button>`).join('')}</div>
+  return `${heroHTML({ contenuto: titoloContesto(indice, slug, 'giocatori') })}
+    <div class="segmenti" data-indicatore="giocatori">${[['marcatori', 'Gol'], ['voti', 'Voti'], ['mvp', 'MVP']].map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'attivo' : ''}" aria-pressed="${tab === k}">${l}</button>`).join('')}</div>
     ${righe.length ? `<section class="card piena">${righe.map((r, i) => `<a class="riga-gioc${VALORE[tab](r) === VALORE[tab](righe[0]) ? ' primo' : ''}" href="#/giocatore/${esc(r.slug)}">
         <span class="pos">${i + 1}</span>${stemmaHTML(squadraDa(indice, r.squadraId), 32)}
         <span class="chi"><b>${esc(r.nome)}</b><small>${esc(nomeSquadra(indice, r.squadraId))} · ${r.presenze} pres.</small></span>
@@ -30,6 +29,6 @@ export async function render({ indice, rotta, carica }) {
 }
 
 export function dopo(ctx, root) {
-  root.querySelectorAll('.segmenti button').forEach(b => { b.onclick = async () => { tab = b.dataset.tab; root.innerHTML = await render(ctx); dopo(ctx, root); }; });
+  root.querySelectorAll('.segmenti button').forEach(b => { b.onclick = async () => { if (tab === b.dataset.tab) return; tab = b.dataset.tab; root.innerHTML = await render(ctx); dopo(ctx, root); cambioScheda(root); }; });
   collegaContesto(root, ctx.indice, { mostrato: risolviGirone(ctx.indice, ctx.rotta.params[0]).mostrato, onCambio: (slug) => ctx.naviga(`#/giocatori/${slug}`) });
 }

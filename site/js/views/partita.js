@@ -3,7 +3,8 @@ import { timelineMarcatori, formazioniAffiancate, slugGiocatore } from '../tabel
 import { stemmaHTML } from '../stemma.js';
 import { inArchivio } from '../archivio.js';
 import { condividiHTML, collegaCondividi, datiCondivisione } from './condividi.js';
-import { stellaHTML, collegaStelle, iconaPallone, card, vuoto, heroHTML, squadraDa } from './comuni.js';
+import { iconaPallone, card, vuoto, heroHTML, squadraDa, contaHTML } from './comuni.js';
+import { cambioScheda } from '../moto.js';
 import { barreConfrontoHTML, righeConfrontoPartita } from '../grafici/confronto.js';
 
 let tab = 'riepilogo';
@@ -77,17 +78,17 @@ export async function render({ indice, indiceCorrente, rotta, carica, madre }) {
   if (p.id !== ultimaId) { tab = 'riepilogo'; ultimaId = p.id; }
   dati = datiCondivisione('partita', p, indice.sito, location.href, inArchivio());
   const corpo = tab === 'formazioni' ? formazioni(p) : tab === 'classifica' ? await classifica(p, carica, indice) : riepilogo(p, nomiEdizioni);
-  const lato = (sq) => `<div class="lato"><a href="#/squadra/${Number(sq.id)}">${stemmaHTML(squadraDa(indice, sq.id), 72)}<span>${esc(sq.nome)}</span></a>${stellaHTML(sq.id, sq.nome)}</div>`;
-  return `${heroHTML({ foto: 'campo', classe: 'hero-partita', contenuto: `
-      ${condividiHTML(!!p.giocata && !inArchivio())}<div class="meta">${esc(p.girone.nome)} · giornata ${Number(p.giornata)} · ${esc(formattaDataLunga(p.data))}${p.ora ? ` ore ${esc(p.ora)}` : ''}${p.tavolino ? ' · <span class="badge">a tavolino</span>' : ''}</div>
-      <div class="scontro">${lato(p.casa)}<div class="punteggio">${p.giocata ? `${p.golCasa}<i>-</i>${p.golOspite}` : `<small>${esc(p.ora || '--:--')}</small>`}</div>${lato(p.ospite)}</div>` })}
-    <div class="tabs">${[['riepilogo', 'Riepilogo'], ['formazioni', 'Formazioni'], ['classifica', 'Classifica']].map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'attivo' : ''}">${l}</button>`).join('')}</div>
+  const lato = (sq) => `<div class="lato"><a href="#/squadra/${Number(sq.id)}">${stemmaHTML(squadraDa(indice, sq.id), 72)}<span>${esc(sq.nome)}</span></a></div>`;
+  // Il tabellone: il momento della pagina. Il punteggio scorre fino al risultato alla prima vista.
+  return `${heroHTML({ classe: 'tabellone', contenuto: `
+      <div class="tabellone-alto"><div class="meta">${esc(p.girone.nome)} · giornata ${Number(p.giornata)} · ${esc(formattaDataLunga(p.data))}${p.ora ? ` ore ${esc(p.ora)}` : ''}${p.tavolino ? ' · <span class="badge">a tavolino</span>' : ''}</div>${condividiHTML(!!p.giocata && !inArchivio())}</div>
+      <div class="scontro">${lato(p.casa)}<div class="punteggio">${p.giocata ? `${contaHTML(p.golCasa)}<i>-</i>${contaHTML(p.golOspite)}` : `<small>${esc(p.ora || '--:--')}</small>`}</div>${lato(p.ospite)}</div>` })}
+    <div class="tabs" data-indicatore="schede-partita">${[['riepilogo', 'Riepilogo'], ['formazioni', 'Formazioni'], ['classifica', 'Classifica']].map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'attivo' : ''}" aria-pressed="${tab === k}">${l}</button>`).join('')}</div>
     ${corpo}`;
 }
 
 export function dopo(ctx, root) {
-  root.querySelectorAll('.tabs button').forEach(b => { b.onclick = async () => { tab = b.dataset.tab; root.innerHTML = await render(ctx); dopo(ctx, root); }; });
+  root.querySelectorAll('.tabs button').forEach(b => { b.onclick = async () => { if (tab === b.dataset.tab) return; tab = b.dataset.tab; root.innerHTML = await render(ctx); dopo(ctx, root); cambioScheda(root); }; });
   collegaCondividi(root, dati);
-  collegaStelle(root, async () => { root.innerHTML = await render(ctx); dopo(ctx, root); });
 }
 

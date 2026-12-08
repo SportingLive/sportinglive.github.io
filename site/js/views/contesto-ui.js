@@ -1,5 +1,23 @@
 import { esc } from '../util.js';
-import { TUTTI, gironeEffettivo, leggiGirone, impostaGirone, etichettaGirone, categorie, leggiCategoria, impostaCategoria } from '../contesto.js';
+import { TUTTI, gironeEffettivo, leggiGirone, impostaGirone, etichettaGirone, categorie, leggiCategoria, impostaCategoria, gironi } from '../contesto.js';
+import { apriFoglio as entraFoglio, chiudiFoglio } from '../moto.js';
+
+const FRECCIA = '<svg class="freccina" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+
+// Titolo di pagina che è anche il selettore del girone (Classifiche, Giocatori): "Serie A ⌄" e sotto la categoria.
+export function titoloContesto(indice, slug, sotto = '') {
+  const g = gironi(indice).find(x => x.slug === slug);
+  const nome = g ? g.nome : etichettaGirone(indice, slug);
+  return `<h1 class="titolo-contesto"><button data-contesto aria-haspopup="dialog" aria-label="Cambia girone: ${esc(etichettaGirone(indice, slug))}">${esc(nome)}${FRECCIA}</button></h1>
+    <p class="sotto">${esc([g?.campionato.nome, sotto].filter(Boolean).join(' · '))}</p>`;
+}
+
+// Filtro compatto della home: "Gironi" quando sono tutti, altrimenti il nome del girone scelto.
+export function filtroGirone(indice) {
+  const scelto = leggiGirone(indice);
+  const g = scelto === TUTTI ? null : gironi(indice).find(x => x.slug === scelto);
+  return `<button class="filtro${g ? ' scelto' : ''}" data-contesto aria-haspopup="dialog" aria-label="Girone: ${esc(g ? etichettaGirone(indice, scelto) : 'tutti')}">${esc(g ? g.nome : 'Gironi')}${FRECCIA}</button>`;
+}
 
 export function barraContesto(indice, { tutti = false, mostrato } = {}) {
   const scelto = mostrato ?? leggiGirone(indice);
@@ -14,7 +32,7 @@ export function categorieHTML(indice) {
   const cat = categorie(indice);
   if (cat.length < 2) return '';
   const attiva = leggiCategoria(indice);
-  return `<div class="segmenti categorie" role="group" aria-label="Categoria">${[{ id: TUTTI, nome: 'Tutti' }, ...cat].map(c => `<button data-categoria="${esc(c.id)}" class="${attiva === c.id ? 'attivo' : ''}" aria-pressed="${attiva === c.id}">${esc(c.nome)}</button>`).join('')}</div>`;
+  return `<div class="categorie" role="group" aria-label="Categoria" data-indicatore="categorie">${[{ id: TUTTI, nome: 'Tutti' }, ...cat].map(c => `<button data-categoria="${esc(c.id)}" class="${attiva === c.id ? 'attivo' : ''}" aria-pressed="${attiva === c.id}">${esc(c.nome)}</button>`).join('')}</div>`;
 }
 
 export function collegaCategorie(root, onCambio) {
@@ -36,7 +54,8 @@ function apriFoglio(indice, { tutti, mostrato, onCambio, ritorno }) {
     ${tutti ? `<div class="chips"><button class="chip ${scelto === TUTTI ? 'attivo' : ''}" aria-pressed="${scelto === TUTTI}" data-girone="${TUTTI}">Tutti i gironi</button></div>` : ''}
     ${indice.campionati.map(c => `<h3>${esc(c.nome)}</h3><div class="chips">${c.gironi.map(g => `<button class="chip ${scelto === g.slug ? 'attivo' : ''}" aria-pressed="${scelto === g.slug}" data-girone="${esc(g.slug)}">${esc(g.nome)}</button>`).join('')}</div>`).join('')}
   </div>`;
-  const chiudi = () => { velo.remove(); document.body.classList.remove('foglio-aperto'); document.removeEventListener('keydown', suTasto); window.removeEventListener('hashchange', chiudi); if (ritorno && ritorno.isConnected) ritorno.focus(); };
+  let chiuso = false;
+  const chiudi = () => { if (chiuso) return; chiuso = true; chiudiFoglio(velo, () => velo.remove()); document.body.classList.remove('foglio-aperto'); document.removeEventListener('keydown', suTasto); window.removeEventListener('hashchange', chiudi); if (ritorno && ritorno.isConnected) ritorno.focus(); };
   const suTasto = (e) => {
     if (e.key === 'Escape') { chiudi(); return; }
     if (e.key !== 'Tab') return;
@@ -53,5 +72,6 @@ function apriFoglio(indice, { tutti, mostrato, onCambio, ritorno }) {
   window.addEventListener('hashchange', chiudi);
   document.body.appendChild(velo);
   document.body.classList.add('foglio-aperto');
+  entraFoglio(velo);
   velo.querySelector('.chip.attivo, .chip')?.focus();
 }
