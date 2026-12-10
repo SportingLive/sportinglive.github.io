@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-05T13:59:18+01:00",
+ "aggiornato": "2026-12-10T08:19:57+01:00",
  "idgirone": 425,
  "squadre": [
   {
@@ -16856,11 +16856,15 @@
     "nome": "MARINO ROBERTO"
    },
    "completo": true
+  },
+  "14787": {
+   "marcatori": [],
+   "formazioni": [],
+   "migliore": null,
+   "completo": false
   }
  },
- "incompleti": [
-  14787
- ],
+ "incompleti": [],
  "stale": {},
  "errori": []
 }
