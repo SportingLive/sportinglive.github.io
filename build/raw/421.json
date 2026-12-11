@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-11T02:11:26+01:00",
+ "aggiornato": "2026-12-11T09:51:48+01:00",
  "idgirone": 421,
  "squadre": [
   {
@@ -19,12 +19,12 @@
    "nome": "FORTITUDO HURRICANES"
   },
   {
-   "id": 2480,
-   "nome": "SOCKS"
-  },
-  {
    "id": 2489,
    "nome": "GOC FELLAS"
+  },
+  {
+   "id": 2480,
+   "nome": "SOCKS"
   },
   {
    "id": 2484,
@@ -47,12 +47,12 @@
    "nome": "6 GOMME SCORZE"
   },
   {
-   "id": 2477,
-   "nome": "REAL GNECA MIAMI"
-  },
-  {
    "id": 2490,
    "nome": "DESPERADOS"
+  },
+  {
+   "id": 2477,
+   "nome": "REAL GNECA MIAMI"
   },
   {
    "id": 2488,
@@ -114,9 +114,22 @@
     "dr": 4
    },
    {
+    "squadraId": 2489,
+    "nome": "GOC FELLAS",
+    "pos": 5,
+    "pt": 19,
+    "g": 13,
+    "v": 5,
+    "n": 4,
+    "p": 4,
+    "gf": 43,
+    "gs": 43,
+    "dr": 0
+   },
+   {
     "squadraId": 2480,
     "nome": "SOCKS",
-    "pos": 5,
+    "pos": 6,
     "pt": 18,
     "g": 12,
     "v": 6,
@@ -125,19 +138,6 @@
     "gf": 38,
     "gs": 31,
     "dr": 7
-   },
-   {
-    "squadraId": 2489,
-    "nome": "GOC FELLAS",
-    "pos": 6,
-    "pt": 18,
-    "g": 12,
-    "v": 5,
-    "n": 3,
-    "p": 4,
-    "gf": 39,
-    "gs": 39,
-    "dr": 0
    },
    {
     "squadraId": 2484,
@@ -205,9 +205,22 @@
     "dr": 3
    },
    {
+    "squadraId": 2490,
+    "nome": "DESPERADOS",
+    "pos": 12,
+    "pt": 11,
+    "g": 12,
+    "v": 3,
+    "n": 2,
+    "p": 7,
+    "gf": 35,
+    "gs": 52,
+    "dr": -17
+   },
+   {
     "squadraId": 2477,
     "nome": "REAL GNECA MIAMI",
-    "pos": 12,
+    "pos": 13,
     "pt": 10,
     "g": 13,
     "v": 3,
@@ -216,19 +229,6 @@
     "gf": 20,
     "gs": 36,
     "dr": -16
-   },
-   {
-    "squadraId": 2490,
-    "nome": "DESPERADOS",
-    "pos": 13,
-    "pt": 10,
-    "g": 11,
-    "v": 3,
-    "n": 1,
-    "p": 7,
-    "gf": 31,
-    "gs": 48,
-    "dr": -17
    },
    {
     "squadraId": 2488,
@@ -1285,9 +1285,9 @@
    "ora": "21:30",
    "casaId": 2489,
    "ospiteId": 2490,
-   "golCasa": null,
-   "golOspite": null,
-   "giocata": false,
+   "golCasa": 4,
+   "golOspite": 4,
+   "giocata": true,
    "tavolino": false
   },
   {
@@ -18617,6 +18617,217 @@
    "migliore": {
     "squadraId": 2477,
     "nome": "SALVADORI SIMONE"
+   },
+   "completo": true
+  },
+  "14255": {
+   "marcatori": [
+    {
+     "squadraId": 2489,
+     "nome": "CALCHIERA LUCA",
+     "minuto": 7
+    },
+    {
+     "squadraId": 2489,
+     "nome": "PISELLI ALESSANDRO",
+     "minuto": 14
+    },
+    {
+     "squadraId": 2489,
+     "nome": "GALLO ALESSANDRO",
+     "minuto": 16
+    },
+    {
+     "squadraId": 2489,
+     "nome": "TRIBOLI MATTEO",
+     "minuto": 38
+    },
+    {
+     "squadraId": 2490,
+     "nome": "CACCIA ANTONIO",
+     "minuto": 13
+    },
+    {
+     "squadraId": 2490,
+     "nome": "MACERA ALESSIO",
+     "minuto": 22
+    },
+    {
+     "squadraId": 2490,
+     "nome": "MACERA ALESSIO",
+     "minuto": 31
+    },
+    {
+     "squadraId": 2490,
+     "nome": "NEVATE MICHELE",
+     "minuto": 44
+    }
+   ],
+   "formazioni": [
+    {
+     "squadraId": 2489,
+     "nome": "CAMPAGNARO ANDREA",
+     "numero": 1,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2490,
+     "nome": "KUTI MERIGNEL",
+     "numero": 1,
+     "voto": 6.5,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2489,
+     "nome": "VIVIAN RICCARDO",
+     "numero": 2,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2490,
+     "nome": "CACCIA LUIGI",
+     "numero": 2,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2489,
+     "nome": "PENZO ANDREA",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2490,
+     "nome": "SOLFERINO SIMONE",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2489,
+     "nome": "CALCHIERA LUCA",
+     "numero": 4,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2490,
+     "nome": "SCOLETTA GAETANO",
+     "numero": 4,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2489,
+     "nome": "CRESCENTINI MARCO",
+     "numero": 5,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2490,
+     "nome": "MACERA ALESSIO",
+     "numero": 5,
+     "voto": 7.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2489,
+     "nome": "CANCIANI GIACOMO",
+     "numero": 6,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2490,
+     "nome": "TARZARIOL GUIDO",
+     "numero": 6,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2489,
+     "nome": "GALLO ALESSANDRO",
+     "numero": 7,
+     "voto": 7.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2490,
+     "nome": "BUGIN GABRIEL",
+     "numero": 7,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2489,
+     "nome": "TRIBOLI MATTEO",
+     "numero": 8,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2490,
+     "nome": "CACCIA ANTONIO",
+     "numero": 8,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2489,
+     "nome": "PISELLI ALESSANDRO",
+     "numero": 9,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2490,
+     "nome": "NEVATE MICHELE",
+     "numero": 9,
+     "voto": 6.5,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2489,
+     "nome": "VINCHIERUTI ANDREA",
+     "numero": 10,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2490,
+     "nome": "COMPOSTO ANTONINO",
+     "numero": 10,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    }
+   ],
+   "migliore": {
+    "squadraId": 2489,
+    "nome": "GALLO ALESSANDRO"
    },
    "completo": true
   }
