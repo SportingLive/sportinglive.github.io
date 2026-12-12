@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-11T09:51:48+01:00",
+ "aggiornato": "2026-12-12T10:09:03+01:00",
  "idgirone": 421,
  "squadre": [
   {
@@ -27,6 +27,10 @@
    "nome": "SOCKS"
   },
   {
+   "id": 2481,
+   "nome": "MCONOR PUB"
+  },
+  {
    "id": 2484,
    "nome": "MARCON C8"
   },
@@ -37,10 +41,6 @@
   {
    "id": 2483,
    "nome": "F.C. AMICONI"
-  },
-  {
-   "id": 2481,
-   "nome": "MCONOR PUB"
   },
   {
    "id": 2485,
@@ -140,9 +140,22 @@
     "dr": 7
    },
    {
+    "squadraId": 2481,
+    "nome": "MCONOR PUB",
+    "pos": 7,
+    "pt": 16,
+    "g": 12,
+    "v": 5,
+    "n": 1,
+    "p": 6,
+    "gf": 36,
+    "gs": 36,
+    "dr": 0
+   },
+   {
     "squadraId": 2484,
     "nome": "MARCON C8",
-    "pos": 7,
+    "pos": 8,
     "pt": 16,
     "g": 12,
     "v": 5,
@@ -155,7 +168,7 @@
    {
     "squadraId": 2482,
     "nome": "REAL TURAN C8 (SEI RESTAURI)",
-    "pos": 8,
+    "pos": 9,
     "pt": 15,
     "g": 13,
     "v": 5,
@@ -168,28 +181,15 @@
    {
     "squadraId": 2483,
     "nome": "F.C. AMICONI",
-    "pos": 9,
-    "pt": 13,
-    "g": 11,
-    "v": 4,
-    "n": 1,
-    "p": 6,
-    "gf": 39,
-    "gs": 35,
-    "dr": 4
-   },
-   {
-    "squadraId": 2481,
-    "nome": "MCONOR PUB",
     "pos": 10,
     "pt": 13,
-    "g": 11,
+    "g": 12,
     "v": 4,
     "n": 1,
-    "p": 6,
-    "gf": 33,
-    "gs": 35,
-    "dr": -2
+    "p": 7,
+    "gf": 40,
+    "gs": 38,
+    "dr": 2
    },
    {
     "squadraId": 2485,
@@ -1297,9 +1297,9 @@
    "ora": "21:30",
    "casaId": 2483,
    "ospiteId": 2481,
-   "golCasa": null,
-   "golOspite": null,
-   "giocata": false,
+   "golCasa": 1,
+   "golOspite": 3,
+   "giocata": true,
    "tavolino": false
   },
   {
@@ -18828,6 +18828,173 @@
    "migliore": {
     "squadraId": 2489,
     "nome": "GALLO ALESSANDRO"
+   },
+   "completo": true
+  },
+  "14257": {
+   "marcatori": [
+    {
+     "squadraId": 2483,
+     "nome": "DE POLO CRISTIAN",
+     "minuto": 31
+    },
+    {
+     "squadraId": 2481,
+     "nome": "MEZZADRI MATTIA",
+     "minuto": 17
+    },
+    {
+     "squadraId": 2481,
+     "nome": "MEZZADRI MATTIA",
+     "minuto": 23
+    },
+    {
+     "squadraId": 2481,
+     "nome": "CALZA MATTEO",
+     "minuto": 45
+    }
+   ],
+   "formazioni": [
+    {
+     "squadraId": 2483,
+     "nome": "CAMMOZZO DENIS",
+     "numero": 1,
+     "voto": 6.5,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2481,
+     "nome": "BOARETTO MATTIA",
+     "numero": 1,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2483,
+     "nome": "LOMBARDINO FRANCESCO",
+     "numero": 2,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2481,
+     "nome": "CASARIN LUCA",
+     "numero": 2,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2483,
+     "nome": "PADULA GABRIELE",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2481,
+     "nome": "GIAMMARCO NICOLO'",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2483,
+     "nome": "PINZON TOMMASO",
+     "numero": 4,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2481,
+     "nome": "CIRAVOLO OMAR",
+     "numero": 4,
+     "voto": 7.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2483,
+     "nome": "MINATI RICCARDO",
+     "numero": 5,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2481,
+     "nome": "PADOVANI JACOPO",
+     "numero": 5,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2483,
+     "nome": "DE PAOLI NICOLAS",
+     "numero": 6,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2481,
+     "nome": "CALZA MATTEO",
+     "numero": 6,
+     "voto": 6.5,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2483,
+     "nome": "DI PALMO FRANCESCO",
+     "numero": 7,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2481,
+     "nome": "MEZZADRI MATTIA",
+     "numero": 7,
+     "voto": 7.5,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2483,
+     "nome": "DE POLO CRISTIAN",
+     "numero": 8,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2481,
+     "nome": "POSSAMAI MATTEO",
+     "numero": 8,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2483,
+     "nome": "ZENNARO ALVISE",
+     "numero": 9,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    }
+   ],
+   "migliore": {
+    "squadraId": 2483,
+    "nome": "CAMMOZZO DENIS"
    },
    "completo": true
   }

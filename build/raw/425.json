@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-11T09:51:43+01:00",
+ "aggiornato": "2026-12-12T10:09:00+01:00",
  "idgirone": 425,
  "squadre": [
   {
@@ -65,13 +65,13 @@
     "squadraId": 2534,
     "nome": "ELYSIUM ENERGY GROUP",
     "pos": 1,
-    "pt": 25,
-    "g": 11,
+    "pt": 26,
+    "g": 12,
     "v": 8,
-    "n": 1,
+    "n": 2,
     "p": 2,
-    "gf": 37,
-    "gs": 21,
+    "gf": 40,
+    "gs": 24,
     "dr": 16
    },
    {
@@ -104,13 +104,13 @@
     "squadraId": 2529,
     "nome": "APERITIVO LA CORUNA",
     "pos": 4,
-    "pt": 19,
-    "g": 11,
+    "pt": 20,
+    "g": 12,
     "v": 5,
-    "n": 4,
+    "n": 5,
     "p": 2,
-    "gf": 38,
-    "gs": 29,
+    "gf": 41,
+    "gs": 32,
     "dr": 9
    },
    {
@@ -1273,9 +1273,9 @@
    "ora": "20:30",
    "casaId": 2529,
    "ospiteId": 2534,
-   "golCasa": null,
-   "golOspite": null,
-   "giocata": false,
+   "golCasa": 3,
+   "golOspite": 3,
+   "giocata": true,
    "tavolino": false
   },
   {
@@ -17243,6 +17243,191 @@
    "migliore": {
     "squadraId": 2541,
     "nome": "OLIVIERI NICOLA"
+   },
+   "completo": true
+  },
+  "14797": {
+   "marcatori": [
+    {
+     "squadraId": 2529,
+     "nome": "PISTOLATO ALESSANDRO",
+     "minuto": 36
+    },
+    {
+     "squadraId": 2529,
+     "nome": "PISTOLATO ALESSANDRO",
+     "minuto": 42
+    },
+    {
+     "squadraId": 2529,
+     "nome": "BRUGNARO ANDREA",
+     "minuto": 48
+    },
+    {
+     "squadraId": 2534,
+     "nome": "MELNYCHUK NAZAR",
+     "minuto": 4
+    },
+    {
+     "squadraId": 2534,
+     "nome": "PAGLIARIN MARCO",
+     "minuto": 6
+    },
+    {
+     "squadraId": 2534,
+     "nome": "SERIO EMANUELE",
+     "minuto": 14
+    }
+   ],
+   "formazioni": [
+    {
+     "squadraId": 2529,
+     "nome": "PAGLIARIN ERIC",
+     "numero": 1,
+     "voto": 6.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2534,
+     "nome": "GASORE IVAN",
+     "numero": 1,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2529,
+     "nome": "BONDESAN LORENZO",
+     "numero": 2,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2534,
+     "nome": "KHALISSI ALESSANDRO",
+     "numero": 2,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2529,
+     "nome": "BRAGATO MARCO",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2534,
+     "nome": "PROTO RICCARDO",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2529,
+     "nome": "PAGLIARIN MARCO",
+     "numero": 4,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2534,
+     "nome": "CREGLIA ALESSIO",
+     "numero": 4,
+     "voto": 6.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2529,
+     "nome": "PISTOLATO ALESSANDRO",
+     "numero": 5,
+     "voto": 7.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2534,
+     "nome": "MELNYCHUK NAZAR",
+     "numero": 5,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2529,
+     "nome": "DE PIERI ALESSANDRO",
+     "numero": 6,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2534,
+     "nome": "SACRESTANO ANTONIO",
+     "numero": 6,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2529,
+     "nome": "URSOTTI JACOPO",
+     "numero": 7,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2534,
+     "nome": "MUSTALI EDISON",
+     "numero": 7,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2529,
+     "nome": "BRUGNARO ANDREA",
+     "numero": 8,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2534,
+     "nome": "D'ANTONIO FELICE",
+     "numero": 8,
+     "voto": 7.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2529,
+     "nome": "BEVILACQUA KEVIN",
+     "numero": 9,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2534,
+     "nome": "SERIO EMANUELE",
+     "numero": 9,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    }
+   ],
+   "migliore": {
+    "squadraId": 2529,
+    "nome": "PISTOLATO ALESSANDRO"
    },
    "completo": true
   }
