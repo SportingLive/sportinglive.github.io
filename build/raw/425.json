@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-12T10:09:00+01:00",
+ "aggiornato": "2026-12-16T02:58:17+01:00",
  "idgirone": 425,
  "squadre": [
   {
@@ -11,6 +11,10 @@
    "nome": "THE HATEFUL 8"
   },
   {
+   "id": 2537,
+   "nome": "TATANGALAR"
+  },
+  {
    "id": 2538,
    "nome": "IMPRESA EDILE GAVAGNIN"
   },
@@ -19,20 +23,16 @@
    "nome": "APERITIVO LA CORUNA"
   },
   {
+   "id": 2532,
+   "nome": "NZ"
+  },
+  {
    "id": 2540,
    "nome": "DEAM TEAM"
   },
   {
-   "id": 2537,
-   "nome": "TATANGALAR"
-  },
-  {
    "id": 2533,
    "nome": "LEVIX GROUP"
-  },
-  {
-   "id": 2532,
-   "nome": "NZ"
   },
   {
    "id": 2535,
@@ -79,18 +79,31 @@
     "nome": "THE HATEFUL 8",
     "pos": 2,
     "pt": 22,
-    "g": 11,
+    "g": 12,
     "v": 7,
     "n": 1,
-    "p": 3,
-    "gf": 42,
-    "gs": 34,
-    "dr": 8
+    "p": 4,
+    "gf": 44,
+    "gs": 37,
+    "dr": 7
+   },
+   {
+    "squadraId": 2537,
+    "nome": "TATANGALAR",
+    "pos": 3,
+    "pt": 22,
+    "g": 12,
+    "v": 7,
+    "n": 1,
+    "p": 4,
+    "gf": 43,
+    "gs": 42,
+    "dr": 1
    },
    {
     "squadraId": 2538,
     "nome": "IMPRESA EDILE GAVAGNIN",
-    "pos": 3,
+    "pos": 4,
     "pt": 20,
     "g": 12,
     "v": 6,
@@ -103,7 +116,7 @@
    {
     "squadraId": 2529,
     "nome": "APERITIVO LA CORUNA",
-    "pos": 4,
+    "pos": 5,
     "pt": 20,
     "g": 12,
     "v": 5,
@@ -114,9 +127,22 @@
     "dr": 9
    },
    {
+    "squadraId": 2532,
+    "nome": "NZ",
+    "pos": 6,
+    "pt": 20,
+    "g": 12,
+    "v": 6,
+    "n": 2,
+    "p": 4,
+    "gf": 39,
+    "gs": 31,
+    "dr": 8
+   },
+   {
     "squadraId": 2540,
     "nome": "DEAM TEAM",
-    "pos": 5,
+    "pos": 7,
     "pt": 19,
     "g": 12,
     "v": 6,
@@ -127,22 +153,9 @@
     "dr": 2
    },
    {
-    "squadraId": 2537,
-    "nome": "TATANGALAR",
-    "pos": 6,
-    "pt": 19,
-    "g": 11,
-    "v": 6,
-    "n": 1,
-    "p": 4,
-    "gf": 37,
-    "gs": 37,
-    "dr": 0
-   },
-   {
     "squadraId": 2533,
     "nome": "LEVIX GROUP",
-    "pos": 7,
+    "pos": 8,
     "pt": 18,
     "g": 11,
     "v": 6,
@@ -151,19 +164,6 @@
     "gf": 42,
     "gs": 42,
     "dr": 0
-   },
-   {
-    "squadraId": 2532,
-    "nome": "NZ",
-    "pos": 8,
-    "pt": 17,
-    "g": 11,
-    "v": 5,
-    "n": 2,
-    "p": 4,
-    "gf": 36,
-    "gs": 29,
-    "dr": 7
    },
    {
     "squadraId": 2535,
@@ -209,13 +209,13 @@
     "nome": "F.C. PETTIMORTO",
     "pos": 12,
     "pt": 8,
-    "g": 11,
+    "g": 12,
     "v": 2,
     "n": 2,
-    "p": 7,
-    "gf": 18,
-    "gs": 37,
-    "dr": -19
+    "p": 8,
+    "gf": 23,
+    "gs": 43,
+    "dr": -20
    },
    {
     "squadraId": 2541,
@@ -1285,9 +1285,9 @@
    "ora": "20:30",
    "casaId": 2537,
    "ospiteId": 2536,
-   "golCasa": null,
-   "golOspite": null,
-   "giocata": false,
+   "golCasa": 6,
+   "golOspite": 5,
+   "giocata": true,
    "tavolino": false
   },
   {
@@ -1297,9 +1297,9 @@
    "ora": "21:30",
    "casaId": 2539,
    "ospiteId": 2532,
-   "golCasa": null,
-   "golOspite": null,
-   "giocata": false,
+   "golCasa": 2,
+   "golOspite": 3,
+   "giocata": true,
    "tavolino": false
   },
   {
@@ -17428,6 +17428,444 @@
    "migliore": {
     "squadraId": 2529,
     "nome": "PISTOLATO ALESSANDRO"
+   },
+   "completo": true
+  },
+  "14799": {
+   "marcatori": [
+    {
+     "squadraId": 2537,
+     "nome": "BELO BAYRAM",
+     "minuto": 7
+    },
+    {
+     "squadraId": 2537,
+     "nome": "MIRTO FARUK",
+     "minuto": 9
+    },
+    {
+     "squadraId": 2537,
+     "nome": "EMRO GOKAN",
+     "minuto": 13
+    },
+    {
+     "squadraId": 2537,
+     "nome": "BELO BAYRAM",
+     "minuto": 18
+    },
+    {
+     "squadraId": 2537,
+     "nome": "BELO BAYRAM",
+     "minuto": 32
+    },
+    {
+     "squadraId": 2537,
+     "nome": "EMRO GOKAN",
+     "minuto": 44
+    },
+    {
+     "squadraId": 2536,
+     "nome": "PAGAN RICCARDO",
+     "minuto": 27
+    },
+    {
+     "squadraId": 2536,
+     "nome": "MASSARO SALVATORE",
+     "minuto": 33
+    },
+    {
+     "squadraId": 2536,
+     "nome": "MIRRA FILIPPO",
+     "minuto": 34
+    },
+    {
+     "squadraId": 2536,
+     "nome": "MASSARO SALVATORE",
+     "minuto": 40
+    },
+    {
+     "squadraId": 2536,
+     "nome": "BALDAN FRANCESCO",
+     "minuto": 45
+    }
+   ],
+   "formazioni": [
+    {
+     "squadraId": 2537,
+     "nome": "MUSTAFA ENGUEL",
+     "numero": 1,
+     "voto": 6.5,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2536,
+     "nome": "DANIELE LORENZO",
+     "numero": 1,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2537,
+     "nome": "PERVIS GJULJDAN",
+     "numero": 2,
+     "voto": 6.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2536,
+     "nome": "CECCHINATO MATTIA",
+     "numero": 2,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2537,
+     "nome": "SUNER PERVIS",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2536,
+     "nome": "VANIN GABRIEL",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2537,
+     "nome": "MIRTO FARUK",
+     "numero": 4,
+     "voto": 6.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2536,
+     "nome": "BERTATO FRANCESCO",
+     "numero": 4,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2537,
+     "nome": "JASAR TUNCAJ",
+     "numero": 5,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2536,
+     "nome": "PENSO ROCCO",
+     "numero": 5,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2537,
+     "nome": "MELIH MURAT",
+     "numero": 6,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2536,
+     "nome": "BUSHPEPA KRESHNIK",
+     "numero": 6,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2537,
+     "nome": "ABDULA TAIR",
+     "numero": 7,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2536,
+     "nome": "BENEDETTI RICCARDO",
+     "numero": 7,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2537,
+     "nome": "EMRO GOKAN",
+     "numero": 8,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2536,
+     "nome": "BALDAN FRANCESCO",
+     "numero": 8,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2537,
+     "nome": "BELO BAYRAM",
+     "numero": 9,
+     "voto": 7.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2536,
+     "nome": "PAGAN RICCARDO",
+     "numero": 9,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2537,
+     "nome": "BELO SELVI",
+     "numero": 10,
+     "voto": null,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2536,
+     "nome": "MIRRA FILIPPO",
+     "numero": 10,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2536,
+     "nome": "MASSARO SALVATORE",
+     "numero": 11,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    }
+   ],
+   "migliore": {
+    "squadraId": 2537,
+    "nome": "BELO BAYRAM"
+   },
+   "completo": true
+  },
+  "14801": {
+   "marcatori": [
+    {
+     "squadraId": 2539,
+     "nome": "BASAGLIA GIOVANNI",
+     "minuto": 16
+    },
+    {
+     "squadraId": 2539,
+     "nome": "BALLARIN ALVISE",
+     "minuto": 43
+    },
+    {
+     "squadraId": 2532,
+     "nome": "CHINELLATO SAMUELE",
+     "minuto": 5
+    },
+    {
+     "squadraId": 2532,
+     "nome": "SIFFANO PIETRO",
+     "minuto": 7
+    },
+    {
+     "squadraId": 2532,
+     "nome": "ZENNARO CHRISTIAN",
+     "minuto": 27
+    }
+   ],
+   "formazioni": [
+    {
+     "squadraId": 2539,
+     "nome": "MORON DAVIDE",
+     "numero": 1,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2532,
+     "nome": "ALLOCCA MATTEO",
+     "numero": 1,
+     "voto": 8.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2539,
+     "nome": "ZAMARA FILIPPO",
+     "numero": 2,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2532,
+     "nome": "REGAZZO GIANLUCA",
+     "numero": 2,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2539,
+     "nome": "BAZZACCO ELIA",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2532,
+     "nome": "ZENNARO CHRISTIAN",
+     "numero": 3,
+     "voto": 7.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2539,
+     "nome": "BALLARIN SIMONE",
+     "numero": 4,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2532,
+     "nome": "MARETTO MARCO",
+     "numero": 4,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2539,
+     "nome": "BALLARIN ALVISE",
+     "numero": 5,
+     "voto": null,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2532,
+     "nome": "MARSURA ANDREA",
+     "numero": 5,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2539,
+     "nome": "BASAGLIA GIOVANNI",
+     "numero": 6,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2532,
+     "nome": "COSTANTINI DAVIDE",
+     "numero": 6,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2539,
+     "nome": "CASTILLO JOHNNY",
+     "numero": 7,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2532,
+     "nome": "BRODELLA ANTONIO",
+     "numero": 7,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2539,
+     "nome": "SIMIONATO NICOLO'",
+     "numero": 8,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2532,
+     "nome": "SIFFANO PIETRO",
+     "numero": 8,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2539,
+     "nome": "TOCCHI ROCCO",
+     "numero": 9,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2532,
+     "nome": "LAMBERTI ALVISE",
+     "numero": 9,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2539,
+     "nome": "ZANCHI ENRICO",
+     "numero": 10,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2532,
+     "nome": "PARISE LORENZO",
+     "numero": 10,
+     "voto": 6.5,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2532,
+     "nome": "CHINELLATO SAMUELE",
+     "numero": 11,
+     "voto": 6.5,
+     "ammonito": false,
+     "espulso": false
+    }
+   ],
+   "migliore": {
+    "squadraId": 2532,
+    "nome": "ALLOCCA MATTEO"
    },
    "completo": true
   }
