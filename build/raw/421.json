@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-12T10:09:03+01:00",
+ "aggiornato": "2026-12-16T14:23:20+01:00",
  "idgirone": 421,
  "squadre": [
   {
@@ -35,16 +35,16 @@
    "nome": "MARCON C8"
   },
   {
+   "id": 2485,
+   "nome": "6 GOMME SCORZE"
+  },
+  {
    "id": 2482,
    "nome": "REAL TURAN C8 (SEI RESTAURI)"
   },
   {
    "id": 2483,
    "nome": "F.C. AMICONI"
-  },
-  {
-   "id": 2485,
-   "nome": "6 GOMME SCORZE"
   },
   {
    "id": 2490,
@@ -166,9 +166,22 @@
     "dr": -3
    },
    {
+    "squadraId": 2485,
+    "nome": "6 GOMME SCORZE",
+    "pos": 9,
+    "pt": 15,
+    "g": 11,
+    "v": 4,
+    "n": 3,
+    "p": 4,
+    "gf": 36,
+    "gs": 26,
+    "dr": 10
+   },
+   {
     "squadraId": 2482,
     "nome": "REAL TURAN C8 (SEI RESTAURI)",
-    "pos": 9,
+    "pos": 10,
     "pt": 15,
     "g": 13,
     "v": 5,
@@ -181,7 +194,7 @@
    {
     "squadraId": 2483,
     "nome": "F.C. AMICONI",
-    "pos": 10,
+    "pos": 11,
     "pt": 13,
     "g": 12,
     "v": 4,
@@ -192,30 +205,17 @@
     "dr": 2
    },
    {
-    "squadraId": 2485,
-    "nome": "6 GOMME SCORZE",
-    "pos": 11,
-    "pt": 12,
-    "g": 10,
-    "v": 3,
-    "n": 3,
-    "p": 4,
-    "gf": 28,
-    "gs": 25,
-    "dr": 3
-   },
-   {
     "squadraId": 2490,
     "nome": "DESPERADOS",
     "pos": 12,
     "pt": 11,
-    "g": 12,
+    "g": 13,
     "v": 3,
     "n": 2,
-    "p": 7,
-    "gf": 35,
-    "gs": 52,
-    "dr": -17
+    "p": 8,
+    "gf": 36,
+    "gs": 60,
+    "dr": -24
    },
    {
     "squadraId": 2477,
@@ -985,9 +985,9 @@
    "ora": "20:30",
    "casaId": 2485,
    "ospiteId": 2490,
-   "golCasa": null,
-   "golOspite": null,
-   "giocata": false,
+   "golCasa": 8,
+   "golOspite": 1,
+   "giocata": true,
    "tavolino": false
   },
   {
@@ -18995,6 +18995,206 @@
    "migliore": {
     "squadraId": 2483,
     "nome": "CAMMOZZO DENIS"
+   },
+   "completo": true
+  },
+  "14205": {
+   "marcatori": [
+    {
+     "squadraId": 2485,
+     "nome": "TRAPANI ANTONIO",
+     "minuto": 5
+    },
+    {
+     "squadraId": 2485,
+     "nome": "ROSINA LORIS",
+     "minuto": 13
+    },
+    {
+     "squadraId": 2485,
+     "nome": "D'ANTONIO FELICE",
+     "minuto": 17
+    },
+    {
+     "squadraId": 2485,
+     "nome": "ROSA DAVIDE",
+     "minuto": 24
+    },
+    {
+     "squadraId": 2485,
+     "nome": "TRAPANI ANTONIO",
+     "minuto": 28
+    },
+    {
+     "squadraId": 2485,
+     "nome": "D'ANTONIO FELICE",
+     "minuto": 32
+    },
+    {
+     "squadraId": 2485,
+     "nome": "TRAPANI ANTONIO",
+     "minuto": 42
+    },
+    {
+     "squadraId": 2485,
+     "nome": "ROSA DAVIDE",
+     "minuto": 45
+    },
+    {
+     "squadraId": 2490,
+     "nome": "OLIMPO MARCO",
+     "minuto": 36
+    }
+   ],
+   "formazioni": [
+    {
+     "squadraId": 2485,
+     "nome": "DINU SERGIO",
+     "numero": 1,
+     "voto": 6.5,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2490,
+     "nome": "ORLANDO FRANCESCO",
+     "numero": 1,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2485,
+     "nome": "TRAPANI ANTONIO",
+     "numero": 2,
+     "voto": 8.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2490,
+     "nome": "CACCIA LUIGI",
+     "numero": 2,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2485,
+     "nome": "GASPARINI FABIO",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2490,
+     "nome": "SOLFERINO SIMONE",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2485,
+     "nome": "FORZA DANIELE",
+     "numero": 4,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2490,
+     "nome": "SCOLETTA GAETANO",
+     "numero": 4,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2485,
+     "nome": "D'ANTONIO FELICE",
+     "numero": 5,
+     "voto": null,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2490,
+     "nome": "MACERA ALESSIO",
+     "numero": 5,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2485,
+     "nome": "ROSA DAVIDE",
+     "numero": 6,
+     "voto": 7.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2490,
+     "nome": "LA RAGIONE HABTAMU",
+     "numero": 6,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2485,
+     "nome": "MERCANZIN MARCO",
+     "numero": 7,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2490,
+     "nome": "OLIMPO MARCO",
+     "numero": 7,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2485,
+     "nome": "ROSINA LORIS",
+     "numero": 8,
+     "voto": 7.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2490,
+     "nome": "CACCIA ANTONIO",
+     "numero": 8,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2490,
+     "nome": "NEVATE MICHELE",
+     "numero": 9,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2490,
+     "nome": "COMPOSTO ANTONINO",
+     "numero": 10,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    }
+   ],
+   "migliore": {
+    "squadraId": 2485,
+    "nome": "TRAPANI ANTONIO"
    },
    "completo": true
   }

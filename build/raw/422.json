@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-16T02:58:28+01:00",
+ "aggiornato": "2026-12-16T14:23:25+01:00",
  "idgirone": 422,
  "squadre": [
   {
@@ -31,16 +31,16 @@
    "nome": "DIERRE VENETO"
   },
   {
+   "id": 2499,
+   "nome": "F.C. SPORTLIFE"
+  },
+  {
    "id": 2502,
    "nome": "F.C. SCAVESAI"
   },
   {
    "id": 2493,
    "nome": "BOCA JUNIORS"
-  },
-  {
-   "id": 2499,
-   "nome": "F.C. SPORTLIFE"
   },
   {
    "id": 2491,
@@ -143,19 +143,32 @@
     "squadraId": 2504,
     "nome": "DIERRE VENETO",
     "pos": 7,
-    "pt": 15,
-    "g": 12,
-    "v": 4,
+    "pt": 18,
+    "g": 13,
+    "v": 5,
     "n": 3,
     "p": 5,
-    "gf": 43,
-    "gs": 54,
-    "dr": -11
+    "gf": 48,
+    "gs": 56,
+    "dr": -8
+   },
+   {
+    "squadraId": 2499,
+    "nome": "F.C. SPORTLIFE",
+    "pos": 8,
+    "pt": 16,
+    "g": 13,
+    "v": 5,
+    "n": 1,
+    "p": 7,
+    "gf": 38,
+    "gs": 43,
+    "dr": -5
    },
    {
     "squadraId": 2502,
     "nome": "F.C. SCAVESAI",
-    "pos": 8,
+    "pos": 9,
     "pt": 14,
     "g": 12,
     "v": 4,
@@ -168,7 +181,7 @@
    {
     "squadraId": 2493,
     "nome": "BOCA JUNIORS",
-    "pos": 9,
+    "pos": 10,
     "pt": 14,
     "g": 12,
     "v": 4,
@@ -176,19 +189,6 @@
     "p": 6,
     "gf": 42,
     "gs": 49,
-    "dr": -7
-   },
-   {
-    "squadraId": 2499,
-    "nome": "F.C. SPORTLIFE",
-    "pos": 10,
-    "pt": 13,
-    "g": 12,
-    "v": 4,
-    "n": 1,
-    "p": 7,
-    "gf": 34,
-    "gs": 41,
     "dr": -7
    },
    {
@@ -209,26 +209,26 @@
     "nome": "OCHO AR MOCHO",
     "pos": 12,
     "pt": 10,
-    "g": 11,
+    "g": 12,
     "v": 2,
     "n": 4,
-    "p": 5,
-    "gf": 42,
-    "gs": 47,
-    "dr": -5
+    "p": 6,
+    "gf": 44,
+    "gs": 51,
+    "dr": -7
    },
    {
     "squadraId": 2503,
     "nome": "BUZ BEKISTAN",
     "pos": 13,
     "pt": 9,
-    "g": 12,
+    "g": 13,
     "v": 2,
     "n": 3,
-    "p": 7,
-    "gf": 20,
-    "gs": 43,
-    "dr": -23
+    "p": 8,
+    "gf": 22,
+    "gs": 48,
+    "dr": -26
    },
    {
     "squadraId": 2501,
@@ -1321,9 +1321,9 @@
    "ora": "20:30",
    "casaId": 2503,
    "ospiteId": 2504,
-   "golCasa": null,
-   "golOspite": null,
-   "giocata": false,
+   "golCasa": 2,
+   "golOspite": 5,
+   "giocata": true,
    "tavolino": false
   },
   {
@@ -1333,9 +1333,9 @@
    "ora": "21:30",
    "casaId": 2495,
    "ospiteId": 2499,
-   "golCasa": null,
-   "golOspite": null,
-   "giocata": false,
+   "golCasa": 2,
+   "golOspite": 4,
+   "giocata": true,
    "tavolino": false
   },
   {
@@ -19858,6 +19858,413 @@
    "migliore": {
     "squadraId": 2496,
     "nome": "GRIDELLI GIANMARCO"
+   },
+   "completo": true
+  },
+  "14443": {
+   "marcatori": [
+    {
+     "squadraId": 2503,
+     "nome": "VIANELLO MARCO",
+     "minuto": 35
+    },
+    {
+     "squadraId": 2503,
+     "nome": "CHINELLATO LORENZO",
+     "minuto": 44
+    },
+    {
+     "squadraId": 2504,
+     "nome": "BERTON NICOLA",
+     "minuto": 6
+    },
+    {
+     "squadraId": 2504,
+     "nome": "MION THOMAS",
+     "minuto": 13
+    },
+    {
+     "squadraId": 2504,
+     "nome": "RUGGERO GIANMARCO",
+     "minuto": 32
+    },
+    {
+     "squadraId": 2504,
+     "nome": "TAGLIAPIETRA ALVISE",
+     "minuto": 36
+    },
+    {
+     "squadraId": 2504,
+     "nome": "MARCHESIN MATTIA",
+     "minuto": 44
+    }
+   ],
+   "formazioni": [
+    {
+     "squadraId": 2503,
+     "nome": "BETTIN MARCO",
+     "numero": 1,
+     "voto": null,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2504,
+     "nome": "TAGLIAPIETRA MATTIA",
+     "numero": 1,
+     "voto": 6.5,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2503,
+     "nome": "VIANELLO MARCO",
+     "numero": 2,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2504,
+     "nome": "TAGLIAPIETRA ALVISE",
+     "numero": 2,
+     "voto": 6.5,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2503,
+     "nome": "BETTIN SIMONE",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2504,
+     "nome": "PERUCCI ROBERTO",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2503,
+     "nome": "SALVAGNO ANDREA",
+     "numero": 4,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2504,
+     "nome": "BERTON NICOLA",
+     "numero": 4,
+     "voto": 6.5,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2503,
+     "nome": "BOZZATO MARCO",
+     "numero": 5,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2504,
+     "nome": "SILOTTO MATTEO",
+     "numero": 5,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2503,
+     "nome": "PENZO GIANNI",
+     "numero": 6,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2504,
+     "nome": "BUSETTO ENRICO",
+     "numero": 6,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2503,
+     "nome": "BARBIERO GIULIO",
+     "numero": 7,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2504,
+     "nome": "MARCHESIN MATTIA",
+     "numero": 7,
+     "voto": 6.5,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2503,
+     "nome": "MARTON STEFANO",
+     "numero": 8,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2504,
+     "nome": "ALBERTIN ALESSANDRO",
+     "numero": 8,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2503,
+     "nome": "MION ANDREA",
+     "numero": 9,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2504,
+     "nome": "DE BERNARDIN DAVIDE",
+     "numero": 9,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2503,
+     "nome": "CHINELLATO LORENZO",
+     "numero": 10,
+     "voto": null,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2504,
+     "nome": "RUGGERO GIANMARCO",
+     "numero": 10,
+     "voto": null,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2504,
+     "nome": "MION THOMAS",
+     "numero": 11,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    }
+   ],
+   "migliore": {
+    "squadraId": 2504,
+    "nome": "TAGLIAPIETRA MATTIA"
+   },
+   "completo": true
+  },
+  "14445": {
+   "marcatori": [
+    {
+     "squadraId": 2495,
+     "nome": "COMELLATO TOMMASO",
+     "minuto": 17
+    },
+    {
+     "squadraId": 2495,
+     "nome": "BOLGAN NICOLO'",
+     "minuto": 27
+    },
+    {
+     "squadraId": 2499,
+     "nome": "VEDOVA MATTIA",
+     "minuto": 9
+    },
+    {
+     "squadraId": 2499,
+     "nome": "BOLZONELLA TOMMASO",
+     "minuto": 27
+    },
+    {
+     "squadraId": 2499,
+     "nome": "MARTINI LORENZO",
+     "minuto": 33
+    },
+    {
+     "squadraId": 2499,
+     "nome": "QUAHI AMIR",
+     "minuto": 45
+    }
+   ],
+   "formazioni": [
+    {
+     "squadraId": 2495,
+     "nome": "DALLA CARBONARE MATTEO",
+     "numero": 1,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2499,
+     "nome": "FABRICI GIACOMO",
+     "numero": 1,
+     "voto": 7.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2495,
+     "nome": "SIMI MARCO",
+     "numero": 2,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2499,
+     "nome": "VIAN SIMONE",
+     "numero": 2,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2495,
+     "nome": "DA LIO FILIBERTO",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2499,
+     "nome": "MARTINI RICCARDO",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2495,
+     "nome": "COMELLATO TOMMASO",
+     "numero": 4,
+     "voto": null,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2499,
+     "nome": "VEDOVA MATTIA",
+     "numero": 4,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2495,
+     "nome": "SACCHETTO ALESSANDRO",
+     "numero": 5,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2499,
+     "nome": "MUNTEANU MARCO",
+     "numero": 5,
+     "voto": null,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2495,
+     "nome": "BOLGAN NICOLO'",
+     "numero": 6,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2499,
+     "nome": "MARTINI LORENZO",
+     "numero": 6,
+     "voto": 7.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2495,
+     "nome": "BERENGO MATTIA",
+     "numero": 7,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2499,
+     "nome": "INFERRERA FRANCSCO",
+     "numero": 7,
+     "voto": 7.5,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2495,
+     "nome": "ONGARO EDOARDO",
+     "numero": 8,
+     "voto": null,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2499,
+     "nome": "BOLZONELLA TOMMASO",
+     "numero": 8,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2499,
+     "nome": "JASTER DAVIDE",
+     "numero": 9,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2499,
+     "nome": "TARBELLI FRANCESCO",
+     "numero": 10,
+     "voto": 6.5,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2499,
+     "nome": "QUAHI AMIR",
+     "numero": 11,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    }
+   ],
+   "migliore": {
+    "squadraId": 2499,
+    "nome": "FABRICI GIACOMO"
    },
    "completo": true
   }

@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-16T02:58:17+01:00",
+ "aggiornato": "2026-12-16T14:23:15+01:00",
  "idgirone": 425,
  "squadre": [
   {
@@ -27,16 +27,16 @@
    "nome": "NZ"
   },
   {
+   "id": 2535,
+   "nome": "R.S.M. CARPENEDO"
+  },
+  {
    "id": 2540,
    "nome": "DEAM TEAM"
   },
   {
    "id": 2533,
    "nome": "LEVIX GROUP"
-  },
-  {
-   "id": 2535,
-   "nome": "R.S.M. CARPENEDO"
   },
   {
    "id": 2530,
@@ -140,9 +140,22 @@
     "dr": 8
    },
    {
+    "squadraId": 2535,
+    "nome": "R.S.M. CARPENEDO",
+    "pos": 7,
+    "pt": 19,
+    "g": 12,
+    "v": 5,
+    "n": 4,
+    "p": 3,
+    "gf": 36,
+    "gs": 30,
+    "dr": 6
+   },
+   {
     "squadraId": 2540,
     "nome": "DEAM TEAM",
-    "pos": 7,
+    "pos": 8,
     "pt": 19,
     "g": 12,
     "v": 6,
@@ -155,28 +168,15 @@
    {
     "squadraId": 2533,
     "nome": "LEVIX GROUP",
-    "pos": 8,
+    "pos": 9,
     "pt": 18,
-    "g": 11,
+    "g": 12,
     "v": 6,
     "n": 0,
-    "p": 5,
-    "gf": 42,
-    "gs": 42,
-    "dr": 0
-   },
-   {
-    "squadraId": 2535,
-    "nome": "R.S.M. CARPENEDO",
-    "pos": 9,
-    "pt": 16,
-    "g": 11,
-    "v": 4,
-    "n": 4,
-    "p": 3,
-    "gf": 32,
-    "gs": 28,
-    "dr": 4
+    "p": 6,
+    "gf": 44,
+    "gs": 46,
+    "dr": -2
    },
    {
     "squadraId": 2530,
@@ -1309,9 +1309,9 @@
    "ora": "21:30",
    "casaId": 2533,
    "ospiteId": 2535,
-   "golCasa": null,
-   "golOspite": null,
-   "giocata": false,
+   "golCasa": 2,
+   "golOspite": 4,
+   "giocata": true,
    "tavolino": false
   },
   {
@@ -17866,6 +17866,191 @@
    "migliore": {
     "squadraId": 2532,
     "nome": "ALLOCCA MATTEO"
+   },
+   "completo": true
+  },
+  "14803": {
+   "marcatori": [
+    {
+     "squadraId": 2533,
+     "nome": "SERHII SALIUK",
+     "minuto": 11
+    },
+    {
+     "squadraId": 2533,
+     "nome": "MUNTEAN RADU",
+     "minuto": 23
+    },
+    {
+     "squadraId": 2535,
+     "nome": "PEZZUTI ALESSANDRO",
+     "minuto": 15
+    },
+    {
+     "squadraId": 2535,
+     "nome": "DI PALMO FRANCESCO",
+     "minuto": 27
+    },
+    {
+     "squadraId": 2535,
+     "nome": "LONGO ALESSANDRO",
+     "minuto": 32
+    },
+    {
+     "squadraId": 2535,
+     "nome": "PEZZUTI ALESSANDRO",
+     "minuto": 42
+    }
+   ],
+   "formazioni": [
+    {
+     "squadraId": 2533,
+     "nome": "KUSSAKOVSKYI RUSLAN",
+     "numero": 1,
+     "voto": null,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2535,
+     "nome": "LOTTER STEFANO",
+     "numero": 1,
+     "voto": 8.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2533,
+     "nome": "ULINICI STEFAN",
+     "numero": 2,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2535,
+     "nome": "BERNARDIS NICOLO'",
+     "numero": 2,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2533,
+     "nome": "GHEORGHE CIOCOI",
+     "numero": 3,
+     "voto": null,
+     "ammonito": true,
+     "espulso": true
+    },
+    {
+     "squadraId": 2535,
+     "nome": "LONGO ALESSANDRO",
+     "numero": 3,
+     "voto": 7.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2533,
+     "nome": "MUNTEAN RADU",
+     "numero": 4,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2535,
+     "nome": "ROSSI CHRISTIAN",
+     "numero": 4,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2533,
+     "nome": "GENUALDI ALESSIO",
+     "numero": 5,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2535,
+     "nome": "PAGAN ROCCO",
+     "numero": 5,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2533,
+     "nome": "SERHII SALIUK",
+     "numero": 6,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2535,
+     "nome": "SIMEONI DARIO",
+     "numero": 6,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2533,
+     "nome": "BIELIKON DANIIL",
+     "numero": 7,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2535,
+     "nome": "DI PALMO FRANCESCO",
+     "numero": 7,
+     "voto": 7.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2533,
+     "nome": "LEVITSKYI RUSLAN",
+     "numero": 8,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2535,
+     "nome": "PEZZUTI ALESSANDRO",
+     "numero": 8,
+     "voto": null,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2533,
+     "nome": "MARJAN GJINAI",
+     "numero": 9,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2535,
+     "nome": "GIMELLI GIOVANNI",
+     "numero": 9,
+     "voto": 7.0,
+     "ammonito": false,
+     "espulso": false
+    }
+   ],
+   "migliore": {
+    "squadraId": 2535,
+    "nome": "LOTTER STEFANO"
    },
    "completo": true
   }
