@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-11T09:51:55+01:00",
+ "aggiornato": "2026-12-17T18:04:48+01:00",
  "idgirone": 426,
  "squadre": [
   {
@@ -15,16 +15,16 @@
    "nome": "LEVIX GROUP"
   },
   {
+   "id": 2552,
+   "nome": "I PIÙ CALMI"
+  },
+  {
    "id": 2550,
    "nome": "BOZKURT"
   },
   {
    "id": 2544,
    "nome": "PRINCIPE 1846"
-  },
-  {
-   "id": 2552,
-   "nome": "I PIÙ CALMI"
   },
   {
    "id": 2546,
@@ -85,9 +85,22 @@
     "dr": 25
    },
    {
+    "squadraId": 2552,
+    "nome": "I PIÙ CALMI",
+    "pos": 4,
+    "pt": 14,
+    "g": 8,
+    "v": 4,
+    "n": 2,
+    "p": 2,
+    "gf": 76,
+    "gs": 56,
+    "dr": 20
+   },
+   {
     "squadraId": 2550,
     "nome": "BOZKURT",
-    "pos": 4,
+    "pos": 5,
     "pt": 14,
     "g": 8,
     "v": 4,
@@ -100,28 +113,15 @@
    {
     "squadraId": 2544,
     "nome": "PRINCIPE 1846",
-    "pos": 5,
+    "pos": 6,
     "pt": 12,
-    "g": 7,
+    "g": 8,
     "v": 4,
     "n": 0,
-    "p": 3,
-    "gf": 37,
-    "gs": 21,
-    "dr": 16
-   },
-   {
-    "squadraId": 2552,
-    "nome": "I PIÙ CALMI",
-    "pos": 6,
-    "pt": 11,
-    "g": 7,
-    "v": 3,
-    "n": 2,
-    "p": 2,
-    "gf": 65,
-    "gs": 52,
-    "dr": 13
+    "p": 4,
+    "gf": 41,
+    "gs": 32,
+    "dr": 9
    },
    {
     "squadraId": 2546,
@@ -665,9 +665,9 @@
    "ora": "20:30",
    "casaId": 2544,
    "ospiteId": 2552,
-   "golCasa": null,
-   "golOspite": null,
-   "giocata": false,
+   "golCasa": 4,
+   "golOspite": 11,
+   "giocata": true,
    "tavolino": false
   },
   {
@@ -7900,6 +7900,204 @@
    "migliore": {
     "squadraId": 2545,
     "nome": "DABBOUSSI MOHAMED"
+   },
+   "completo": true
+  },
+  "14889": {
+   "marcatori": [
+    {
+     "squadraId": 2544,
+     "nome": "CABROTTI KEVIN",
+     "minuto": 16
+    },
+    {
+     "squadraId": 2544,
+     "nome": "MINICUCCI EMANUELE",
+     "minuto": 30
+    },
+    {
+     "squadraId": 2544,
+     "nome": "CABROTTI KEVIN",
+     "minuto": 38
+    },
+    {
+     "squadraId": 2544,
+     "nome": "ALLOCCA DANIELE",
+     "minuto": 48
+    },
+    {
+     "squadraId": 2552,
+     "nome": "VEIZI MARJO",
+     "minuto": 3
+    },
+    {
+     "squadraId": 2552,
+     "nome": "SHALA ARXHEND",
+     "minuto": 4
+    },
+    {
+     "squadraId": 2552,
+     "nome": "PJTERNIKAJ SABAH",
+     "minuto": 6
+    },
+    {
+     "squadraId": 2552,
+     "nome": "PJTERNIKAJ SABAH",
+     "minuto": 17
+    },
+    {
+     "squadraId": 2552,
+     "nome": "VEIZI MARJO",
+     "minuto": 21
+    },
+    {
+     "squadraId": 2552,
+     "nome": "GASHI JETON",
+     "minuto": 26
+    },
+    {
+     "squadraId": 2552,
+     "nome": "CABROTTI KEVIN",
+     "minuto": 27
+    },
+    {
+     "squadraId": 2552,
+     "nome": "SHALA ARXHEND",
+     "minuto": 28
+    },
+    {
+     "squadraId": 2552,
+     "nome": "GASHI JETON",
+     "minuto": 31
+    },
+    {
+     "squadraId": 2552,
+     "nome": "VEIZI MARJO",
+     "minuto": 32
+    },
+    {
+     "squadraId": 2552,
+     "nome": "VEIZI MARJO",
+     "minuto": 42
+    }
+   ],
+   "formazioni": [
+    {
+     "squadraId": 2544,
+     "nome": "BRACCIA VALERIO",
+     "numero": 1,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2552,
+     "nome": "MENA BERNARDO",
+     "numero": 1,
+     "voto": 7.5,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2544,
+     "nome": "ALLOCCA DANIELE",
+     "numero": 2,
+     "voto": null,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2552,
+     "nome": "VEIZI MARJO",
+     "numero": 2,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2544,
+     "nome": "ROMANUCCI MARCO GAETANO",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2552,
+     "nome": "PJTERNIKAJ SABAH",
+     "numero": 3,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2544,
+     "nome": "LANDI LUCA",
+     "numero": 4,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2552,
+     "nome": "GASHI JETON",
+     "numero": 4,
+     "voto": 7.5,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2544,
+     "nome": "LIBURDI KRISTIAN",
+     "numero": 5,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2552,
+     "nome": "SHALA ARXHEND",
+     "numero": 5,
+     "voto": 7.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2544,
+     "nome": "CABROTTI KEVIN",
+     "numero": 6,
+     "voto": 7.0,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2552,
+     "nome": "MENA MARJO",
+     "numero": 6,
+     "voto": null,
+     "ammonito": true,
+     "espulso": false
+    },
+    {
+     "squadraId": 2544,
+     "nome": "CARDUCCI MASSIMO",
+     "numero": 7,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    },
+    {
+     "squadraId": 2544,
+     "nome": "MINICUCCI EMANUELE",
+     "numero": 8,
+     "voto": null,
+     "ammonito": false,
+     "espulso": false
+    }
+   ],
+   "migliore": {
+    "squadraId": 2544,
+    "nome": "CABROTTI KEVIN"
    },
    "completo": true
   }
