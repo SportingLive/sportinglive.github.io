@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-16T14:23:15+01:00",
+ "aggiornato": "2026-12-21T23:52:06+01:00",
  "idgirone": 425,
  "squadre": [
   {
@@ -1341,8 +1341,8 @@
   {
    "id": 14628,
    "giornata": 14,
-   "data": null,
-   "ora": null,
+   "data": "2027-01-11",
+   "ora": "21:00",
    "casaId": 2532,
    "ospiteId": 2531,
    "golCasa": null,
@@ -1353,8 +1353,8 @@
   {
    "id": 14630,
    "giornata": 14,
-   "data": null,
-   "ora": null,
+   "data": "2027-01-11",
+   "ora": "22:00",
    "casaId": 2536,
    "ospiteId": 2535,
    "golCasa": null,
@@ -1365,8 +1365,8 @@
   {
    "id": 14632,
    "giornata": 14,
-   "data": null,
-   "ora": null,
+   "data": "2027-01-11",
+   "ora": "20:30",
    "casaId": 2538,
    "ospiteId": 2537,
    "golCasa": null,
@@ -1377,8 +1377,8 @@
   {
    "id": 14634,
    "giornata": 14,
-   "data": null,
-   "ora": null,
+   "data": "2027-01-12",
+   "ora": "20:30",
    "casaId": 2539,
    "ospiteId": 2540,
    "golCasa": null,
@@ -1389,8 +1389,8 @@
   {
    "id": 14636,
    "giornata": 14,
-   "data": null,
-   "ora": null,
+   "data": "2027-01-12",
+   "ora": "21:30",
    "casaId": 2530,
    "ospiteId": 2529,
    "golCasa": null,
@@ -1401,8 +1401,8 @@
   {
    "id": 14638,
    "giornata": 14,
-   "data": null,
-   "ora": null,
+   "data": "2027-01-15",
+   "ora": "21:30",
    "casaId": 2534,
    "ospiteId": 2533,
    "golCasa": null,
