@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-21T23:52:11+01:00",
+ "aggiornato": "2026-12-25T14:10:13+01:00",
  "idgirone": 422,
  "squadre": [
   {
@@ -1365,6 +1365,18 @@
   {
    "id": 14270,
    "giornata": 14,
+   "data": "2027-01-11",
+   "ora": "21:30",
+   "casaId": 2491,
+   "ospiteId": 2499,
+   "golCasa": null,
+   "golOspite": null,
+   "giocata": false,
+   "tavolino": false
+  },
+  {
+   "id": 14272,
+   "giornata": 14,
    "data": "2027-01-12",
    "ora": "20:30",
    "casaId": 2502,
@@ -1375,7 +1387,7 @@
    "tavolino": false
   },
   {
-   "id": 14272,
+   "id": 14274,
    "giornata": 14,
    "data": "2027-01-12",
    "ora": "21:30",
@@ -1387,24 +1399,12 @@
    "tavolino": false
   },
   {
-   "id": 14274,
+   "id": 14276,
    "giornata": 14,
    "data": "2027-01-13",
    "ora": "20:00",
    "casaId": 2492,
    "ospiteId": 2497,
-   "golCasa": null,
-   "golOspite": null,
-   "giocata": false,
-   "tavolino": false
-  },
-  {
-   "id": 14276,
-   "giornata": 14,
-   "data": "2027-01-13",
-   "ora": "21:30",
-   "casaId": 2491,
-   "ospiteId": 2499,
    "golCasa": null,
    "golOspite": null,
    "giocata": false,
