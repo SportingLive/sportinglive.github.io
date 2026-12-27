@@ -2,7 +2,7 @@ import { esc } from '../util.js';
 import { TUTTI, gironeEffettivo, leggiGirone, impostaGirone, etichettaGirone, categorie, leggiCategoria, impostaCategoria, gironi } from '../contesto.js';
 import { apriFoglio as entraFoglio, chiudiFoglio } from '../moto.js';
 
-const FRECCIA = '<svg class="freccina" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+export const FRECCIA = '<svg class="freccina" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
 // Titolo di pagina che è anche il selettore del girone (Classifiche, Giocatori): "Serie A ⌄" e sotto la categoria.
 export function titoloContesto(indice, slug, sotto = '') {

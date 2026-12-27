@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { giorniConPartite, giornoIniziale, partiteDelGiorno, raggruppaPerGirone, partitePreferite, sosta, giornoApertura, giorniFila } from '../giorni.js';
+import { giorniConPartite, giornoIniziale, partiteDelGiorno, raggruppaPerGirone, partitePreferite, sosta, giornoApertura, giorniFila, senzaRiposi, giornoDopoFiltro, ultimiPerGirone, perGiornata } from '../giorni.js';
 
 const P = (id, girone, data, casaId, ospiteId, giocata = false) => ({ id, girone, giornata: 1, data, ora: '20:30', casaId, ospiteId, golCasa: giocata ? 1 : null, golOspite: giocata ? 0 : null, giocata, tavolino: false, tabellino: giocata });
 const partite = [P(1, 'serie-b', '2026-09-16', 10, 20, true), P(2, 'serie-a', '2026-09-16', 30, 40, true), P(3, 'serie-b', '2026-09-23', 20, 10), P(4, 'serie-b', null, 10, 30)];
@@ -45,4 +45,29 @@ test('fila dei giorni: oggi c\'è sempre dentro la stagione, mai fuori', () => {
   assert.deepEqual(giorniFila(partite, '2026-09-16'), ['2026-09-16', '2026-09-23']);
   assert.deepEqual(giorniFila(partite, '2027-09-16'), ['2026-09-16', '2026-09-23']);
   assert.deepEqual(giorniFila([], '2026-09-16'), []);
+});
+test('i riposi non sono partite', () => {
+  const squadre = [{ id: 10, nome: 'A' }, { id: 20, nome: 'B' }, { id: 99, nome: 'Riposo ' }];
+  const l = [P(1, 'serie-a', '2026-09-16', 10, 20), P(2, 'serie-a', '2026-09-21', 10, 99), P(3, 'serie-a', null, 99, 20)];
+  assert.deepEqual(senzaRiposi({ partite: l, squadre }).map(p => p.id), [1]);
+});
+test('cambio filtro: il giorno resta, altrimenti il più vicino', () => {
+  const l = [P(1, 'c', '2026-11-04', 1, 2, true), P(2, 'c', '2026-11-11', 1, 2, true), P(3, 'c', '2027-01-14', 1, 2)];
+  assert.equal(giornoDopoFiltro(l, '2026-11-04', '2026-12-27'), '2026-11-04');
+  assert.equal(giornoDopoFiltro(l, '2026-11-05', '2026-12-27'), '2026-11-04');
+  assert.equal(giornoDopoFiltro(l, '2026-11-10', '2026-12-27'), '2026-11-11');
+  assert.equal(giornoDopoFiltro([l[0], P(4, 'c', '2026-11-06', 1, 2)], '2026-11-05', '2026-12-27'), '2026-11-04');
+  assert.equal(giornoDopoFiltro(l, '2026-12-27', '2026-12-27'), '2026-12-27');   // oggi resta anche senza partite
+  assert.equal(giornoDopoFiltro(l, null, '2026-12-27'), null);
+  assert.equal(giornoDopoFiltro(l, 'da-definire', '2026-12-27'), null);
+  assert.equal(giornoDopoFiltro([P(5, 'c', null, 1, 2)], 'da-definire', '2026-12-27'), 'da-definire');
+  assert.equal(giornoDopoFiltro([], '2026-11-05', '2026-12-27'), null);
+});
+test('ultimi risultati dei gironi che non hanno giocato quel giorno', () => {
+  const l = [P(1, 'serie-a', '2026-12-14', 1, 2, true), P(2, 'serie-a', '2026-12-15', 3, 4, true), P(3, 'serie-b', '2026-12-17', 5, 6, true), P(4, 'serie-a', '2027-01-11', 1, 2)];
+  assert.deepEqual(ultimiPerGirone(l, indice, '2026-12-17', '2026-12-27').map(g => [g.girone.slug, g.data, g.partite.map(p => p.id)]), [['serie-a', '2026-12-15', [2]]]);
+});
+test('senza data: per giornata, in ordine numerico', () => {
+  const l = [{ id: 1, giornata: 10 }, { id: 2, giornata: 9 }, { id: 3, giornata: null }, { id: 4, giornata: 10 }];
+  assert.deepEqual(perGiornata(l).map(x => [x.giornata, x.partite.map(p => p.id)]), [[9, [2]], [10, [1, 4]], [null, [3]]]);
 });
