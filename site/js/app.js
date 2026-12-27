@@ -2,6 +2,7 @@ import { analizza, prefissaHash, prefissaLink } from './router.js';
 import { caricaIndice, caricaJSON, baseEdizione, svuotaCache } from './data.js';
 import { impostaArchivio } from './archivio.js';
 import { esc, oggiISO, formattaOra } from './util.js';
+import { assegnaPallini } from './stemma.js';
 import { applicaTema } from './tema.js';
 import * as partite from './views/partite.js';
 import * as partita from './views/partita.js';
@@ -108,6 +109,7 @@ export async function render() {
     }
     if (id !== renderId) return;
   }
+  assegnaPallini(idx.squadre);
   if (stato.contesto) ripristinaContesto(stato.contesto, idx);
   const base = baseEdizione(ed);
   const ctx = { vantaggi, indice: idx, indiceCorrente: indice, rotta, oggi: oggiISO(), naviga: (h) => { location.hash = prefissaHash(h, ed); },

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { giorniConPartite, giornoIniziale, partiteDelGiorno, raggruppaPerGirone, partitePreferite } from '../giorni.js';
+import { giorniConPartite, giornoIniziale, partiteDelGiorno, raggruppaPerGirone, partitePreferite, sosta, giornoApertura, giorniFila } from '../giorni.js';
 
 const P = (id, girone, data, casaId, ospiteId, giocata = false) => ({ id, girone, giornata: 1, data, ora: '20:30', casaId, ospiteId, golCasa: giocata ? 1 : null, golOspite: giocata ? 0 : null, giocata, tavolino: false, tabellino: giocata });
 const partite = [P(1, 'serie-b', '2026-09-16', 10, 20, true), P(2, 'serie-a', '2026-09-16', 30, 40, true), P(3, 'serie-b', '2026-09-23', 20, 10), P(4, 'serie-b', null, 10, 30)];
@@ -29,4 +29,20 @@ test('partite preferite: ultima e prossima', () => {
   assert.equal(r[0].ultima.id, 1);
   assert.equal(r[0].prossima.id, 3);
   assert.equal(partitePreferite(partite, [10], '2026-09-30')[0].prossima.id, 4);   // resta solo quella da definire
+});
+test('sosta: si apre sugli ultimi risultati, poi sulla ripresa', () => {
+  const l = [P(1, 'serie-b', '2026-12-16', 10, 20, true), P(2, 'serie-b', '2026-12-17', 10, 30, true), P(3, 'serie-b', '2027-01-11', 20, 10)];
+  assert.deepEqual(sosta(l, '2026-12-27'), { ultimo: '2026-12-17', prossimo: '2027-01-11' });
+  assert.equal(giornoApertura(l, '2026-12-27'), '2026-12-17');
+  assert.equal(giornoApertura(l, '2027-01-08'), '2027-01-11');
+  assert.equal(giornoApertura(l, '2027-01-11'), '2027-01-11');
+  assert.equal(sosta(l, '2027-01-11'), null);
+  assert.equal(sosta(l, '2027-02-01'), null);   // stagione finita: nessuna ripresa
+  assert.equal(sosta([l[1], P(4, 'serie-b', '2026-12-21', 20, 10)], '2026-12-19'), null);   // fine settimana normale
+});
+test('fila dei giorni: oggi c\'è sempre dentro la stagione, mai fuori', () => {
+  assert.deepEqual(giorniFila(partite, '2026-09-20'), ['2026-09-16', '2026-09-20', '2026-09-23']);
+  assert.deepEqual(giorniFila(partite, '2026-09-16'), ['2026-09-16', '2026-09-23']);
+  assert.deepEqual(giorniFila(partite, '2027-09-16'), ['2026-09-16', '2026-09-23']);
+  assert.deepEqual(giorniFila([], '2026-09-16'), []);
 });

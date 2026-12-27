@@ -31,6 +31,10 @@ export const contaHTML = (n) => (Number.isInteger(Number(n)) && String(n).trim()
 export const nomeSquadra = (indice, id) => (indice.squadre.find(s => s.id === id) || { nome: '?' }).nome;
 export const card = (titolo, corpo, cls = '') => `<section class="card ${cls}">${titolo ? `<h3>${esc(titolo)}</h3>` : ''}${corpo}</section>`;
 export const vuoto = (msg) => `<p class="vuoto">${esc(msg)}</p>`;
+// Riga di tabella apribile: il link vero sta nel nome (tastiera, lettori di schermo); il resto della riga è solo un bersaglio più largo.
+export function collegaRighe(root, selettore, vai) {
+  root.querySelectorAll(selettore).forEach(tr => { tr.onclick = (e) => { if (!e.target.closest('a')) vai(tr); }; });
+}
 export const linkSquadra = (indice, id) => `<a href="#/squadra/${id}" class="sq">${esc(nomeSquadra(indice, id))}</a>`;
 
 // Riga partita "da tabellone": a sinistra stato (orario, Finale, data), poi le due squadre una sotto l'altra con i gol accanto.

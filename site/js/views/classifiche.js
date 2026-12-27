@@ -5,7 +5,7 @@ import { gironi, impostaGirone, risolviGirone } from '../contesto.js';
 import { inizioGirone, squadraReale } from '../evidenza.js';
 import { inArchivio } from '../archivio.js';
 import { condividiHTML, collegaCondividi, datiCondivisione } from './condividi.js';
-import { vuoto, heroHTML, squadraDa, card } from './comuni.js';
+import { vuoto, heroHTML, squadraDa, card, collegaRighe } from './comuni.js';
 import { graficoCorsaSVG, legendaHTML, collegaLegenda, serieTitolo, serieMarcatori } from '../grafici/corsa.js';
 import { leggiPreferiti } from '../preferiti.js';
 import { calendarioHTML, collegaCalendario } from './calendario.js';
@@ -32,10 +32,11 @@ function tabellaHTML(g, indice) {
   // Chi è in testa: la prima squadra vera, solo se ha giocato. Ha il punto lime del logo, nient'altro.
   const capo = righe.find(r => squadraReale(r) && r.g > 0);
   return `${inizio.iniziato ? '' : `<p class="avviso-inizio">Il campionato inizia ${inizio.data ? esc(formattaDataLunga(inizio.data)) : 'a breve'}: la classifica si aggiorna dopo la prima giornata.</p>`}
-    ${righe.length ? `<section class="card piena"><div class="scroll-x"><table class="tab">
-      <thead><tr><th>#</th><th class="sx">Squadra</th><th>PT</th><th>G</th><th>V</th><th>N</th><th>P</th><th>GF</th><th>GS</th><th>DR</th><th>Forma</th></tr></thead>
-      <tbody>${righe.map(r => `<tr class="cliccabile ${èPreferita(r.squadraId) ? 'evid' : ''} ${r === capo ? 'capo' : ''} ${classeZona(g.zone, r.pos, righe.length)}" data-squadra="${Number(r.squadraId)}"><td class="pos">${r.pos}${classeZona(g.zone, r.pos, righe.length) === 'zona-su' ? '<span class="sr"> zona promozione</span>' : classeZona(g.zone, r.pos, righe.length) === 'zona-giu' ? '<span class="sr"> zona retrocessione</span>' : ''}</td><td class="sx nome">${stemmaHTML(squadraDa(indice, r.squadraId), 24)}${esc(r.nome)}</td><td><b>${r.pt}</b></td><td>${r.g}</td><td>${r.v}</td><td>${r.n}</td><td>${r.p}</td><td>${r.gf}</td><td>${r.gs}</td><td>${segnoDR(r.dr)}</td><td>${formaHTML(forma.get(r.squadraId))}</td></tr>`).join('')}</tbody>
+    ${righe.length ? `<section class="card piena"><div class="scroll-x" tabindex="0" role="region" aria-label="Classifica"><table class="tab classifica">
+      <thead><tr><th>#</th><th class="sx">Squadra</th><th>PT</th><th>G</th><th>DR</th><th>Forma</th><th>V</th><th>N</th><th>P</th><th>GF</th><th>GS</th></tr></thead>
+      <tbody>${righe.map(r => `<tr class="cliccabile ${èPreferita(r.squadraId) ? 'evid' : ''} ${r === capo ? 'capo' : ''} ${classeZona(g.zone, r.pos, righe.length)}" data-squadra="${Number(r.squadraId)}"><td class="pos">${r.pos}${classeZona(g.zone, r.pos, righe.length) === 'zona-su' ? '<span class="sr"> zona promozione</span>' : classeZona(g.zone, r.pos, righe.length) === 'zona-giu' ? '<span class="sr"> zona retrocessione</span>' : ''}</td><td class="sx nome"><a href="#/squadra/${Number(r.squadraId)}">${stemmaHTML(squadraDa(indice, r.squadraId), 24)}<span>${esc(r.nome)}</span></a></td><td><b>${r.pt}</b></td><td>${r.g}</td><td>${segnoDR(r.dr)}</td><td>${formaHTML(forma.get(r.squadraId))}</td><td>${r.v}</td><td>${r.n}</td><td>${r.p}</td><td>${r.gf}</td><td>${r.gs}</td></tr>`).join('')}</tbody>
     </table></div></section>
+    <p class="muto centro nota-scorri">Scorri la tabella di lato per vittorie, pareggi, sconfitte e gol</p>
     ${g.zone ? '<p class="muto centro">▲ verde: zona promozione · ▼ rosso: zona retrocessione</p>' : ''}` : vuoto('Classifica non disponibile.')}`;
 }
 
@@ -68,7 +69,7 @@ export async function render({ indice, rotta, carica, oggi }) {
 export function dopo(ctx, root) {
   const slug = risolviGirone(ctx.indice, ctx.rotta.params[0]).mostrato;
   const scheda = schedaDa(ctx.rotta.params[1]);
-  root.querySelectorAll('tr[data-squadra]').forEach(tr => { tr.onclick = () => ctx.naviga(`#/squadra/${tr.dataset.squadra}`); });
+  collegaRighe(root, 'tr[data-squadra]', (tr) => ctx.naviga(`#/squadra/${tr.dataset.squadra}`));
   collegaCondividi(root, dati);
   collegaCalendario(root, ctx, slug);
   collegaLegenda(root);

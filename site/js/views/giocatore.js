@@ -2,7 +2,7 @@ import { esc, formattaData, pallinoForma } from '../util.js';
 import { stemmaHTML } from '../stemma.js';
 import { inArchivio } from '../archivio.js';
 import { condividiHTML, collegaCondividi, datiCondivisione } from './condividi.js';
-import { card, heroHTML, squadraDa, contaHTML } from './comuni.js';
+import { card, heroHTML, squadraDa, contaHTML, collegaRighe } from './comuni.js';
 import { graficoGiocatoreSVG } from '../grafici/barre.js';
 
 let dati = null;
@@ -18,10 +18,10 @@ export async function render({ indice, rotta, carica, madre }) {
     ${card('Stagione', `<div class="stat-griglia">${blocco('Presenze', g.presenze)}${blocco('Gol', g.gol)}${blocco('Media voto', g.votoMedio ?? '–')}${blocco('Migliore in campo', g.mvp)}${blocco('Ammonizioni', g.ammonizioni)}${blocco('Espulsioni', g.espulsioni)}</div>`)}
     ${svg ? card('Gol e voti', `${svg}<p class="muto grafico-nota">Barre: gol in ogni partita · linea: voto (scala 4–10)</p>`) : ''}
     ${card('Partita per partita', g.perPartita.length ? `<div class="scroll-x"><table class="tab"><thead><tr><th class="sx">Data</th><th class="sx">Avversario</th><th>Ris.</th><th>Gol</th><th>Voto</th><th></th></tr></thead>
-      <tbody>${[...g.perPartita].reverse().map(p => `<tr class="cliccabile" data-id="${Number(p.idPartita)}"><td class="sx">${esc(formattaData(p.data))}</td><td class="sx nome">${p.casa ? '' : '@ '}${esc(p.avversario)}</td><td>${pallinoForma(p.esito)} ${p.gf}-${p.gs}</td><td>${p.gol || ''}</td><td>${p.voto ?? '–'}</td><td>${p.mvp ? '★' : ''}${p.ammonito ? '<i class="cart giallo"></i>' : ''}${p.espulso ? '<i class="cart rosso"></i>' : ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muto">Nessuna partita.</p>')}`;
+      <tbody>${[...g.perPartita].reverse().map(p => `<tr class="cliccabile" data-id="${Number(p.idPartita)}"><td class="sx">${esc(formattaData(p.data))}</td><td class="sx nome"><a href="#/partita/${Number(p.idPartita)}">${p.casa ? '' : '@ '}${esc(p.avversario)}</a></td><td>${pallinoForma(p.esito)} ${p.gf}-${p.gs}</td><td>${p.gol || ''}</td><td>${p.voto ?? '–'}</td><td>${p.mvp ? '★' : ''}${p.ammonito ? '<i class="cart giallo"></i>' : ''}${p.espulso ? '<i class="cart rosso"></i>' : ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muto">Nessuna partita.</p>')}`;
 }
 
 export function dopo(ctx, root) {
   collegaCondividi(root, dati);
-  root.querySelectorAll('tr[data-id]').forEach(tr => { tr.onclick = () => ctx.naviga(`#/partita/${tr.dataset.id}`); });
+  collegaRighe(root, 'tr[data-id]', (tr) => ctx.naviga(`#/partita/${tr.dataset.id}`));
 }

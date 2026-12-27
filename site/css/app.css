@@ -115,10 +115,18 @@ header.testa { position: sticky; top: 0; z-index: 6; display: flex; align-items:
 .tabellone-alto { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); margin: calc(-1 * var(--s-2)) calc(-1 * var(--s-2)) var(--s-4) 0; }
 .tabellone .meta { min-width: 0; font-size: var(--t-s); color: var(--muto); }
 .scontro { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: var(--s-3); }
-.scontro .lato a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-2); min-height: 56px; text-align: center; font-size: var(--t-m); font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
+.scontro .lato a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-2); min-height: 56px; text-align: center; font-size: var(--t-m); font-weight: 500; line-height: 1.25; overflow-wrap: break-word; }
+.scontro .lato, .scontro .lato span { min-width: 0; max-width: 100%; }
 .punteggio { display: flex; align-items: center; justify-content: center; min-height: 56px; font-size: var(--t-score); font-weight: 600; line-height: 1; letter-spacing: -.02em; }
 .punteggio i { font-style: normal; color: var(--muto); padding: 0 var(--s-1); font-weight: 400; }
 .punteggio small { font-size: var(--t-xl); color: var(--testo-2); font-weight: 500; letter-spacing: 0; }
+/* Sul telefono i nomi stanno sopra il punteggio, con mezza larghezza a testa: nessun nome si spezza a metà parola */
+@media (max-width: 480px) {
+  .scontro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-2) var(--s-4); }
+  .scontro .lato { grid-row: 1; }
+  .scontro .lato a { min-height: 44px; }
+  .scontro .punteggio { grid-row: 2; grid-column: 1 / -1; }
+}
 
 /* ——— Home: una fascia sola, ferma in alto ——— */
 .banda { position: sticky; top: var(--testa-h); z-index: 4; margin: calc(-1 * var(--s-3)) calc(-1 * var(--s-4)) var(--s-3); padding: var(--s-2) var(--s-4) var(--s-2); background: var(--sfondo); border-bottom: 1px solid var(--bordo); }
@@ -142,11 +150,15 @@ header.testa { position: sticky; top: 0; z-index: 6; display: flex; align-items:
 .giorno-voce.oggi span { color: var(--accento-testo); }
 .giorno-voce.attivo, .giorno-voce.attivo b, .giorno-voce.attivo.oggi span { color: var(--on-accento); }
 .giorno-voce.attivo { background: var(--accento); }
+/* Oggi resta sempre raggiungibile: si ferma al bordo della fila mentre si scorre */
+.giorno-voce.oggi:not(.attivo) { position: sticky; left: var(--s-4); right: var(--s-4); z-index: 2; background: var(--carta-alt); box-shadow: 0 0 0 var(--s-1) var(--sfondo); }
 .giorni.con-indicatore .giorno-voce.attivo { background: none; }
 .giorni .indicatore { top: 0; bottom: 0; border-radius: var(--r-ctl); background: var(--accento); }
 
 .corpo-giorno > * + * { margin-top: var(--s-3); }
 .corpo-giorno > .card, .corpo-giorno > .evidenza { margin-bottom: 0; }
+.sosta { display: flex; flex-wrap: wrap; column-gap: var(--s-4); color: var(--muto); font-size: var(--t-m); }
+.sosta a { color: var(--accento-testo); font-weight: 500; }
 .suggerimento { display: flex; flex-direction: column; gap: var(--s-1); padding: var(--s-3) var(--s-4); border: 1px dashed var(--bordo-forte); border-radius: var(--r-card); color: var(--muto); font-size: var(--t-s); }
 .suggerimento b { color: var(--accento-testo); font-weight: 500; }
 
@@ -210,6 +222,26 @@ table.tab { width: 100%; border-collapse: collapse; font-size: var(--t-m); }
 .tab tr.evid td { background: var(--accento-tint); }
 .tab tr.cliccabile { cursor: pointer; }
 .tab tr.cliccabile td { height: 44px; }
+.tab .nome a:focus-visible { outline-offset: -2px; }
+/* Classifica: posizione e squadra restano ferme, il resto scorre; sul telefono si vedono subito PT, G, DR e forma */
+.tab.classifica th:nth-child(-n+2), .tab.classifica td:nth-child(-n+2) { position: sticky; left: 0; z-index: 1; background: var(--carta); }
+.tab.classifica th:first-child, .tab.classifica td:first-child { box-sizing: border-box; width: 36px; min-width: 36px; max-width: 36px; padding-right: 0; }
+.tab.classifica th:nth-child(2), .tab.classifica td:nth-child(2) { left: 36px; }
+.tab.classifica tr.evid td:nth-child(-n+2) { background: linear-gradient(var(--accento-tint), var(--accento-tint)) var(--carta); }
+.tab.classifica .nome { max-width: none; white-space: normal; }
+.tab.classifica .nome a { display: flex; align-items: center; min-height: 44px; line-height: 1.2; }
+.tab.classifica td { padding-top: 0; padding-bottom: 0; }
+.nota-scorri { display: none; }
+@media (max-width: 600px) {
+  .tab.classifica .nome { box-sizing: border-box; width: calc(100vw - 206px); min-width: 112px; font-size: var(--t-s); }
+  .tab.classifica .forma-lista .forma:nth-last-child(n+4) { display: none; }
+  .tab.classifica .forma-lista { gap: 2px; }
+  .tab.classifica th:nth-child(n+3), .tab.classifica td:nth-child(n+3) { padding-left: 3px; padding-right: 3px; }
+  .tab.classifica th:last-child, .tab.classifica td:last-child { padding-right: var(--s-3); }
+  .tab.classifica th:nth-child(2), .tab.classifica td:nth-child(2) { padding-left: 2px; padding-right: 2px; }
+  .tab.classifica .nome .stemma { margin-right: var(--s-1); }
+  .nota-scorri { display: block; }
+}
 .tab.form td.casa, .tab.form th.casa { text-align: left; }
 .tab.form td.ospite, .tab.form th.ospite { text-align: right; }
 .tab.form td.num { color: var(--muto); font-size: var(--t-xs); }

@@ -1,5 +1,5 @@
 import { esc, daISO, formattaDataLunga } from '../util.js';
-import { DA_DEFINIRE, giorniConPartite, giornoIniziale, partiteDelGiorno, raggruppaPerGirone, partitePreferite } from '../giorni.js';
+import { DA_DEFINIRE, giorniFila, giornoApertura, sosta, partiteDelGiorno, raggruppaPerGirone, partitePreferite } from '../giorni.js';
 import { leggiPreferiti } from '../preferiti.js';
 import { stemmaHTML } from '../stemma.js';
 import { TUTTI, leggiGirone, gironi, gironiVisibili } from '../contesto.js';
@@ -37,6 +37,13 @@ function bloccoPreferite(indice, partite, oggi) {
     </div>`).join(''));
 }
 
+// Nella sosta: quando si riprende e, da lì, il ritorno agli ultimi risultati.
+function avvisoSosta(s, giorno, oggi) {
+  if (!s || ![s.ultimo, s.prossimo, oggi].includes(giorno)) return '';
+  const voce = (testo, g) => `<span>${testo} <a class="link-tap" href="#/partite/${g}">${esc(formattaDataLunga(g))}</a></span>`;
+  return `<div class="sosta">${giorno !== s.ultimo ? voce('Ultimi risultati:', s.ultimo) : ''}${giorno !== s.prossimo ? voce('Si riprende', s.prossimo) : ''}</div>`;
+}
+
 const tessera = (titolo, chi, numero, href) => `<a class="tessera" href="${href}"><small>${esc(titolo)}</small><div class="chi">${chi}</div><div class="numero">${numero}</div></a>`;
 let ultimoGiorno = null;
 
@@ -72,10 +79,10 @@ export async function render({ indice, rotta, oggi, carica }) {
   const scelto = leggiGirone(indice);
   const visibili = gironiVisibili(indice);
   const partite = indice.partite.filter(p => visibili.includes(p.girone));
-  const giorni = giorniConPartite(partite);
+  const giorni = giorniFila(partite, oggi);
   const haDaDefinire = partite.some(p => !p.data);
   const param = rotta.params[0];
-  const giorno = (param && (giorni.includes(param) || param === DA_DEFINIRE) ? param : null) || giornoIniziale(giorni, oggi) || (haDaDefinire ? DA_DEFINIRE : null);
+  const giorno = (param && (giorni.includes(param) || param === DA_DEFINIRE) ? param : null) || giornoApertura(partite, oggi) || (haDaDefinire ? DA_DEFINIRE : null);
   const titolo = !giorno ? 'Nessuna partita in calendario' : giorno === DA_DEFINIRE ? 'Partite da definire' : giorno === oggi ? `Oggi, ${formattaDataLunga(giorno)}` : formattaDataLunga(giorno);
   // Una fascia sola, che resta in alto scorrendo: categoria e girone su una riga, poi i giorni.
   const testa = `<section class="banda" data-fermo>
@@ -88,6 +95,7 @@ export async function render({ indice, rotta, oggi, carica }) {
   const pref = bloccoPreferite(indice, partite, oggi);
   const mieInCima = pref && !pref.startsWith('<p');
   return `${testa}<div class="corpo-giorno" data-giorno="${esc(giorno)}">
+    ${avvisoSosta(sosta(partite, oggi), giorno, oggi)}
     ${mieInCima ? pref : ''}
     ${gruppi.length ? gruppi.map(g => `<section class="card piena girone-giorno">
       <a class="intest-girone" href="#/classifiche/${esc(g.girone.slug)}"><span>${esc(g.campionato)} <b>${esc(g.girone.nome)}</b></span><span class="freccia-piccola">Classifica</span></a>

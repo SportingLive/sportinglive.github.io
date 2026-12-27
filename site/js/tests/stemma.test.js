@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { iniziali, coloriStemma, stemmaHTML, PALLINI, colorePallino } from '../stemma.js';
+import { readFileSync } from 'node:fs';
+import { iniziali, coloriStemma, stemmaHTML, PALLINI, colorePallino, assegnaPallini } from '../stemma.js';
 
 test('iniziali', () => {
   assert.equal(iniziali('SOCKS'), 'SO');
@@ -50,4 +51,18 @@ test('pallini: tavolozza di colori distinti, stabile per squadra e ben distribui
   assert.ok(PALLINI.includes(colorePallino(2530)));
   const usati = new Set(Array.from({ length: 14 }, (_, i) => colorePallino(2529 + i)));
   assert.ok(usati.size >= 8, `solo ${usati.size} colori su 14 squadre consecutive`);
+});
+
+test('pallini: nessun doppione nello stesso girone, nei dati veri', () => {
+  const { squadre } = JSON.parse(readFileSync(new URL('../../data/indice.json', import.meta.url), 'utf8'));
+  const vere = squadre.filter(s => s.nome.trim().toUpperCase() !== 'RIPOSO');
+  assegnaPallini(squadre);
+  for (const g of new Set(vere.map(s => s.girone))) {
+    const ids = vere.filter(s => s.girone === g).map(s => s.id);
+    assert.equal(new Set(ids.map(colorePallino)).size, Math.min(ids.length, PALLINI.length), g);
+  }
+  const prima = vere.map(s => colorePallino(s.id));
+  assegnaPallini([...squadre].reverse());
+  assert.deepEqual(vere.map(s => colorePallino(s.id)), prima);
+  assegnaPallini([]);
 });
