@@ -37,18 +37,18 @@ def logo(src: Path, dst: Path, box: tuple[int, int, int, int] | None = None, lat
 
 
 def og(foto_src: Path, dst: Path) -> None:
-    """Immagine di anteprima 1200x630: foto velata blu inchiostro, icona, titolo e sottotitolo."""
+    """Immagine di anteprima 1200x630: foto velata inchiostro, icona, titolo e sottotitolo."""
     L, A = 1200, 630
     im = Image.open(foto_src).convert("RGB")
     sc = max(L / im.width, A / im.height)
     im = im.resize((round(im.width * sc), round(im.height * sc)), LANCZOS)
     im = im.crop(((im.width - L) // 2, (im.height - A) // 2, (im.width - L) // 2 + L, (im.height - A) // 2 + A))
-    # velo: blu inchiostro, opacita' alta per far leggere il testo
+    # velo: inchiostro, opacita' alta per far leggere il testo
     velo = Image.new("RGBA", (L, A))
     d = ImageDraw.Draw(velo)
     for y in range(A):
         t = y / (A - 1)
-        d.line([(0, y), (L, y)], fill=(11, 18, 32, round(205 + 40 * t)))
+        d.line([(0, y), (L, y)], fill=(16, 17, 22, round(205 + 40 * t)))
     tela = Image.alpha_composite(im.convert("RGBA"), velo)
     icona = Image.open(ICONA).convert("RGBA").resize((200, 200), LANCZOS)
     tela.alpha_composite(icona, (90, 115))

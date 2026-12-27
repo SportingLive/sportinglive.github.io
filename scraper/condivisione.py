@@ -14,13 +14,13 @@ from PIL import Image, ImageDraw, ImageFont
 from .stemma import FONT_BOLD
 
 LATO = 1080
-VERSIONE_LAYOUT = "3"          # da cambiare quando cambia il disegno: forza la rigenerazione
+VERSIONE_LAYOUT = "4"          # da cambiare quando cambia il disegno: forza la rigenerazione
 MAX_MARCATORI = 6
 _GIORNI = ["lun", "mar", "mer", "gio", "ven", "sab", "dom"]   # date.weekday()
-ACCENTO = (200, 240, 49)                     # lime del marchio
-INCHIOSTRO, INCHIOSTRO_2 = (11, 18, 32), (19, 29, 46)
+ACCENTO = (154, 165, 255)                    # blu del marchio
+INCHIOSTRO, INCHIOSTRO_2 = (16, 17, 22), (30, 31, 42)
 ICONA = Path(__file__).resolve().parent.parent / "site" / "icons" / "icon-512.png"
-_BIANCO, _GRIGIO = (255, 255, 255), (170, 184, 198)
+_BIANCO, _GRIGIO = (255, 255, 255), (178, 179, 192)
 
 
 def _data_breve(iso: str | None) -> str:
@@ -79,8 +79,8 @@ def pagina_condivisione(partita: dict, sito: str) -> str:
         '<meta property="og:image:width" content="1080">\n<meta property="og:image:height" content="1080">\n'
         '<meta name="twitter:card" content="summary_large_image">\n'
         f'<meta http-equiv="refresh" content="0;url={e(dest)}">\n'
-        '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0a0a0a;color:#fff;'
-        'font:18px system-ui,sans-serif;text-align:center}a{color:#38bdf8}</style>\n'
+        '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#101116;color:#fff;'
+        'font:18px system-ui,sans-serif;text-align:center}a{color:#9aa5ff}</style>\n'
         f'</head>\n<body>\n<p>{e(titolo)}<br><a href="{e(dest)}">Apri la partita su Sporting Live</a></p>\n</body>\n</html>\n'
     )
 
@@ -193,7 +193,7 @@ def immagine_risultato(partita: dict, stemmi_dir: Path | None = None) -> bytes:
         y = 640
         for nome, minuti in visibili:
             riga = _riga_marcatore(nome, minuti)
-            d.text((c, y), riga, font=_adatta(riga, 38, 470, 28), fill=(226, 232, 240), anchor="mm")
+            d.text((c, y), riga, font=_adatta(riga, 38, 470, 28), fill=(230, 230, 238), anchor="mm")
             y += 48
         if resto:
             n = sum(max(1, len(m)) for _, m in resto)

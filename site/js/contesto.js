@@ -51,6 +51,15 @@ export function impostaGirone(slug, indice) {
   if (slug === TUTTI) salvaCategoria(TUTTI);
   else if (indice) salvaCategoria(categoriaDelGirone(indice, slug));
 }
+// La home filtra per girone: una categoria salvata senza girone diventa il suo unico girone, oppure "tutti".
+export function soloGirone(indice) {
+  const cat = leggiCategoria(indice);
+  if (leggiGirone(indice) !== TUTTI || cat === TUTTI) return;
+  const mie = gironi(indice).filter(g => g.campionato.id === cat);
+  impostaGirone(mie.length === 1 ? mie[0].slug : TUTTI, indice);
+}
+// Nome corto per la riga dei filtri: un campionato con un girone solo si chiama col nome del campionato.
+export const vociGironi = (indice) => (indice.campionati || []).flatMap(c => (c.gironi || []).map(g => ({ slug: g.slug, nome: indice.campionati.length > 1 && c.gironi.length === 1 ? c.nome : g.nome })));
 // Slug dei gironi coperti dal contesto corrente: il girone scelto, oppure quelli della categoria, oppure tutti.
 export function gironiVisibili(indice) {
   const g = leggiGirone(indice);

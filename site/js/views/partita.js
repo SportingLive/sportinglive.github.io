@@ -80,7 +80,7 @@ export async function render({ indice, indiceCorrente, rotta, carica, madre }) {
   const corpo = tab === 'formazioni' ? formazioni(p) : tab === 'classifica' ? await classifica(p, carica, indice) : riepilogo(p, nomiEdizioni);
   const lato = (sq) => `<div class="lato"><a href="#/squadra/${Number(sq.id)}">${stemmaHTML(squadraDa(indice, sq.id), 72)}<span>${esc(sq.nome)}</span></a></div>`;
   // Il tabellone: il momento della pagina. Il punteggio scorre fino al risultato alla prima vista.
-  return `${heroHTML({ classe: 'tabellone', contenuto: `
+  return `<h1 class="sr">${esc(p.casa.nome)} - ${esc(p.ospite.nome)}${p.giocata ? ` ${Number(p.golCasa)}-${Number(p.golOspite)}` : ''}</h1>${heroHTML({ classe: 'tabellone', contenuto: `
       <div class="tabellone-alto"><div class="meta">${esc(p.girone.nome)} · giornata ${Number(p.giornata)} · ${esc(formattaDataLunga(p.data))}${p.ora ? ` ore ${esc(p.ora)}` : ''}${p.tavolino ? ' · <span class="badge">a tavolino</span>' : ''}</div>${condividiHTML(!!p.giocata && !inArchivio())}</div>
       <div class="scontro">${lato(p.casa)}<div class="punteggio">${p.giocata ? `${contaHTML(p.golCasa)}<i>-</i>${contaHTML(p.golOspite)}` : `<small>${esc(p.ora || '--:--')}</small>`}</div>${lato(p.ospite)}</div>` })}
     <div class="tabs" data-indicatore="schede-partita">${[['riepilogo', 'Riepilogo'], ['formazioni', 'Formazioni'], ['classifica', 'Classifica']].map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'attivo' : ''}" aria-pressed="${tab === k}">${l}</button>`).join('')}</div>

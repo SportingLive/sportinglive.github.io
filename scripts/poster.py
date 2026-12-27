@@ -22,10 +22,10 @@ IMG = RADICE / "site" / "img"
 USCITA = RADICE / "docs" / "poster"
 L, A = 2480, 3508
 LANCZOS = getattr(Image, "Resampling", Image).LANCZOS
-ACCENTO = (200, 240, 49, 255)   # lime del marchio
+ACCENTO = (154, 165, 255, 255)   # blu del marchio
 BIANCO = (255, 255, 255, 255)
 CHIARO = (226, 232, 244, 255)
-NERO = (11, 18, 32, 255)        # blu inchiostro
+NERO = (16, 17, 22, 255)        # inchiostro
 
 
 def font(px: int) -> ImageFont.FreeTypeFont:
@@ -61,7 +61,7 @@ def sfondo() -> Image.Image:
     d = ImageDraw.Draw(velo)
     for y in range(H):
         t = y / (H - 1)
-        d.line([(0, y), (L, y)], fill=(11, 18, 32, round(200 + 55 * t ** 1.5)))
+        d.line([(0, y), (L, y)], fill=(16, 17, 22, round(200 + 55 * t ** 1.5)))
     top = Image.alpha_composite(im.convert("RGBA"), velo)
     tela = Image.new("RGBA", (L, A), NERO)
     tela.alpha_composite(top, (0, 0))
@@ -88,7 +88,7 @@ def costruisci(da: str | None = None) -> Image.Image:
     for i, riga in enumerate(righe):
         centrato(d, 850 + i * 132, riga, f_sotto, CHIARO)
 
-    # fascia lime con l'invito all'azione
+    # fascia blu con l'invito all'azione
     by0, by1 = 1160, 1370
     d.rectangle((0, by0, L, by1), fill=ACCENTO)
     f_cta = adatta(d, "INQUADRA CON LA FOTOCAMERA", L - 200, 130)

@@ -87,3 +87,24 @@ export function partitePreferite(partite, preferiti, oggi) {
   }
   return out;
 }
+
+// Una partita non giocata: ancora da giocare, in attesa del risultato (oggi, orario passato) o passata senza risultato.
+export function statoAttesa(p, oggi, adesso) {
+  if (p.giocata) return null;
+  if (!p.data) return 'da-definire';
+  if (p.data < oggi) return 'senza-risultato';
+  return p.data === oggi && p.ora && p.ora <= adesso ? 'in-attesa' : 'futura';
+}
+
+// Calendario del foglio: per ogni mese con partite i giorni, con quante se ne giocano; `vuoti` = caselle prima dell'1 (lunedì = 0).
+export function mesiConPartite(partite) {
+  const conta = new Map();
+  for (const p of partite) if (p.data) conta.set(p.data, (conta.get(p.data) || 0) + 1);
+  const mesi = [...new Set([...conta.keys()].map(g => g.slice(0, 7)))].sort();
+  return mesi.map(m => {
+    const [a, n] = m.split('-').map(Number);
+    const quanti = new Date(Date.UTC(a, n, 0)).getUTCDate();
+    return { mese: m, vuoti: (new Date(Date.UTC(a, n - 1, 1)).getUTCDay() + 6) % 7,
+      giorni: Array.from({ length: quanti }, (_, i) => { const g = `${m}-${String(i + 1).padStart(2, '0')}`; return { giorno: g, partite: conta.get(g) || 0 }; }) };
+  });
+}

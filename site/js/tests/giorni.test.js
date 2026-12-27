@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { giorniConPartite, giornoIniziale, partiteDelGiorno, raggruppaPerGirone, partitePreferite, sosta, giornoApertura, giorniFila, senzaRiposi, giornoDopoFiltro, ultimiPerGirone, perGiornata } from '../giorni.js';
+import { giorniConPartite, giornoIniziale, partiteDelGiorno, raggruppaPerGirone, partitePreferite, sosta, giornoApertura, giorniFila, senzaRiposi, giornoDopoFiltro, ultimiPerGirone, perGiornata, statoAttesa, mesiConPartite } from '../giorni.js';
 
 const P = (id, girone, data, casaId, ospiteId, giocata = false) => ({ id, girone, giornata: 1, data, ora: '20:30', casaId, ospiteId, golCasa: giocata ? 1 : null, golOspite: giocata ? 0 : null, giocata, tavolino: false, tabellino: giocata });
 const partite = [P(1, 'serie-b', '2026-09-16', 10, 20, true), P(2, 'serie-a', '2026-09-16', 30, 40, true), P(3, 'serie-b', '2026-09-23', 20, 10), P(4, 'serie-b', null, 10, 30)];
@@ -70,4 +70,17 @@ test('ultimi risultati dei gironi che non hanno giocato quel giorno', () => {
 test('senza data: per giornata, in ordine numerico', () => {
   const l = [{ id: 1, giornata: 10 }, { id: 2, giornata: 9 }, { id: 3, giornata: null }, { id: 4, giornata: 10 }];
   assert.deepEqual(perGiornata(l).map(x => [x.giornata, x.partite.map(p => p.id)]), [[9, [2]], [10, [1, 4]], [null, [3]]]);
+});
+test('stato di una partita non giocata', () => {
+  const p = P(1, 'a', '2026-12-27', 1, 2);
+  assert.equal(statoAttesa(p, '2026-12-27', '19:00'), 'futura');
+  assert.equal(statoAttesa(p, '2026-12-27', '20:30'), 'in-attesa');
+  assert.equal(statoAttesa(p, '2026-12-28', '08:00'), 'senza-risultato');
+  assert.equal(statoAttesa({ ...p, data: null }, '2026-12-28', '08:00'), 'da-definire');
+  assert.equal(statoAttesa({ ...p, giocata: true }, '2026-12-28', '08:00'), null);
+});
+test('calendario dei mesi: caselle, conteggi, febbraio', () => {
+  const m = mesiConPartite([P(1, 'a', '2026-12-17', 1, 2), P(2, 'b', '2026-12-17', 3, 4), P(3, 'a', '2027-02-01', 1, 2), P(4, 'a', null, 1, 2)]);
+  assert.deepEqual(m.map(x => [x.mese, x.vuoti, x.giorni.length]), [['2026-12', 1, 31], ['2027-02', 0, 28]]);
+  assert.deepEqual(m[0].giorni[16], { giorno: '2026-12-17', partite: 2 });
 });

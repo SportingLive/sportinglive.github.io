@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { TUTTI, gironi, leggiGirone, impostaGirone, gironeEffettivo, etichettaGirone, introDaMostrare, segnaIntroVista, riattivaIntro, _reset, fotografiaContesto, ripristinaContesto } from '../contesto.js';
+import { TUTTI, gironi, leggiGirone, impostaGirone, gironeEffettivo, etichettaGirone, introDaMostrare, segnaIntroVista, riattivaIntro, _reset, fotografiaContesto, ripristinaContesto, soloGirone, vociGironi, impostaCategoria as cat, leggiCategoria as qualeCat } from '../contesto.js';
 
 const indice = { campionati: [
   { id: 'c8', nome: 'Calcio a 8', gironi: [{ slug: 'serie-a', nome: 'Serie A' }, { slug: 'serie-b', nome: 'Serie B' }] },
@@ -138,4 +138,15 @@ test('fotografia e ripristino del contesto', () => {
   assert.equal(leggiCategoria(indice), 'c5');
   ripristinaContesto(null, indice);
   assert.equal(leggiCategoria(indice), 'c5');
+});
+
+test('home: una riga di gironi, le categorie salvate diventano gironi', () => {
+  _reset();
+  assert.deepEqual(vociGironi(indice).map(v => v.nome), ['Serie A', 'Serie B', 'Calcio a 5']);
+  assert.deepEqual(vociGironi({ campionati: [{ id: 'x', nome: 'X', gironi: [{ slug: 'a', nome: 'Girone A' }] }] }).map(v => v.nome), ['Girone A']);
+  cat('c5'); soloGirone(indice);
+  assert.equal(leggiGirone(indice), 'super-league');
+  cat('c8'); soloGirone(indice);
+  assert.deepEqual([leggiGirone(indice), qualeCat(indice)], [TUTTI, TUTTI]);
+  _reset();
 });

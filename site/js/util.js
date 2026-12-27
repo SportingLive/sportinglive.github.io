@@ -9,6 +9,7 @@ export function daISO(iso) { const [y, m, d] = iso.split('-').map(Number); retur
 export function formattaData(iso) { if (!iso) return 'da definire'; const d = daISO(iso); return `${GIORNI[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth() + 1)}`; }
 export function formattaDataLunga(iso) { if (!iso) return 'da definire'; const d = daISO(iso); return `${GIORNI_LUNGHI[d.getDay()]} ${d.getDate()} ${MESI[d.getMonth()]}`; }
 export function formattaOra(isoTs) { const d = new Date(isoTs); return isNaN(d) ? '' : `${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+export const meseLungo = (m) => `${MESI[Number(m.slice(5, 7)) - 1]} ${m.slice(0, 4)}`;
 export function oggiISO() { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
 const TITOLO_FORMA = { V: 'vittoria', N: 'pareggio', P: 'sconfitta' };
 export function pallinoForma(e) { return `<span class="forma ${esc(e)}" title="${TITOLO_FORMA[e] || ''}">${esc(e)}</span>`; }

@@ -16,4 +16,6 @@ export function madre(vista, dati) {
   return null;
 }
 
-export const mostraIndietro = (vista, passo) => vista !== 'intro' && (DETTAGLI.includes(vista) || passo > 0);
+// Le voci della barra in basso sono punti di partenza: lì la freccia non serve.
+const RADICI = ['intro', 'partite', 'classifiche', 'giocatori', 'info', 'vantaggi'];
+export const mostraIndietro = (vista, passo) => !RADICI.includes(vista) && (DETTAGLI.includes(vista) || passo > 0);

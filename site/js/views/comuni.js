@@ -1,4 +1,5 @@
-import { esc } from '../util.js';
+import { esc, oggiISO, formattaOra } from '../util.js';
+import { statoAttesa } from '../giorni.js';
 import { stemmaHTML } from '../stemma.js';
 import { èPreferita, togglePreferito } from '../preferiti.js';
 import { inArchivio } from '../archivio.js';
@@ -42,11 +43,18 @@ export const linkSquadra = (indice, id) => `<a href="#/squadra/${id}" class="sq"
 export function rigaPartita(p, indice, { evidenzia = false, mostraData = false, senzaQuando = false } = {}) {
   const casaPref = èPreferita(p.casaId), ospPref = èPreferita(p.ospiteId);
   const g = p.giocata, gc = Number(p.golCasa), go = Number(p.golOspite);
-  const data = mostraData ? `<small>${esc(p.data ? p.data.slice(8, 10) + '/' + p.data.slice(5, 7) : 'n.d.')}</small>` : '';
-  const stato = g ? `${data}<span class="fin">${p.tavolino ? 'Tav.' : 'Finale'}</span>` : `${data}<span class="ora">${esc(p.ora || '--:--')}</span>`;
+  const oggi = oggiISO(), attesa = statoAttesa(p, oggi, formattaOra(new Date()));
+  const data = mostraData && p.data ? `<small>${esc(p.data.slice(8, 10) + '/' + p.data.slice(5, 7))}</small>` : '';
+  const ora = p.ora ? `<span class="ora">${esc(p.ora)}</span>` : '';
+  const stato = data + (g ? `<span class="fin">${p.tavolino ? 'Tav.' : 'Finale'}</span>`
+    : attesa === 'da-definire' ? '<span class="fin">Da definire</span>'
+      : attesa === 'senza-risultato' ? '<span class="fin">Senza risultato</span>'
+        : attesa === 'in-attesa' ? `${ora}<span class="fin">In attesa</span>` : ora || '<span class="fin">Ora da definire</span>');
+  const detto = g ? ` ${gc}-${go}, ${p.tavolino ? 'a tavolino' : 'finale'}` : attesa === 'da-definire' ? ', data da definire'
+    : attesa === 'senza-risultato' ? ', senza risultato' : `${p.ora ? `, ore ${p.ora}` : ''}${attesa === 'in-attesa' ? ', in attesa del risultato' : ''}`;
   const lato = (id, pref, gol, vince) => `<div class="riga ${pref ? 'pref' : ''} ${g && vince ? 'vince' : ''}">${stemmaHTML(squadraDa(indice, id), 24)}<span class="nome-sq">${esc(nomeSquadra(indice, id))}</span>${g ? `<b class="gol">${esc(gol)}</b>` : ''}</div>`;
-  return `<div class="partita ${p.tavolino ? 'tavolino' : ''} ${g ? 'giocata' : ''} ${evidenzia && g ? 'evid' : ''} ${senzaQuando ? 'senza-quando' : ''}">
-    <a class="partita-link" href="#/partita/${p.id}" aria-label="Partita: ${esc(nomeSquadra(indice, p.casaId))} - ${esc(nomeSquadra(indice, p.ospiteId))}${g ? ` ${gc}-${go}` : ''}"></a>
+  return `<div class="partita ${p.tavolino ? 'tavolino' : ''} ${g ? 'giocata' : ''} ${g && gc === go ? 'pari' : ''} ${evidenzia && g ? 'evid' : ''} ${senzaQuando ? 'senza-quando' : ''}">
+    <a class="partita-link" href="#/partita/${p.id}" aria-label="Partita: ${esc(nomeSquadra(indice, p.casaId))} - ${esc(nomeSquadra(indice, p.ospiteId))}${esc(detto)}"></a>
     ${senzaQuando ? '' : `<div class="quando">${stato}</div>`}
     <div class="squadre">
       ${lato(p.casaId, casaPref, p.golCasa, gc > go)}

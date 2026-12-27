@@ -29,7 +29,7 @@ function tabellaHTML(g, indice) {
   const forma = new Map(g.squadre.map(s => [s.id, s.forma]));
   const righe = g.classifica.totale || [];
   const inizio = inizioGirone(g.partite);
-  // Chi è in testa: la prima squadra vera, solo se ha giocato. Ha il punto lime del logo, nient'altro.
+  // Chi è in testa: la prima squadra vera, solo se ha giocato. Ha il punto blu del logo, nient'altro.
   const capo = righe.find(r => squadraReale(r) && r.g > 0);
   return `${inizio.iniziato ? '' : `<p class="avviso-inizio">Il campionato inizia ${inizio.data ? esc(formattaDataLunga(inizio.data)) : 'a breve'}: la classifica si aggiorna dopo la prima giornata.</p>`}
     ${righe.length ? `<section class="card piena"><div class="scroll-x" tabindex="0" role="region" aria-label="Classifica"><table class="tab classifica">

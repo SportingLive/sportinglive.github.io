@@ -1,7 +1,7 @@
 import { analizza, prefissaHash, prefissaLink } from './router.js';
 import { caricaIndice, caricaJSON, baseEdizione, svuotaCache } from './data.js';
 import { impostaArchivio } from './archivio.js';
-import { esc, oggiISO, formattaOra } from './util.js';
+import { esc, oggiISO, formattaOra, formattaData } from './util.js';
 import { assegnaPallini } from './stemma.js';
 import { applicaTema } from './tema.js';
 import * as partite from './views/partite.js';
@@ -37,6 +37,9 @@ let ultimaEdizione = null;
 let ultimoCaricamento = 0;
 const RICARICA_DOPO_MS = 5 * 60 * 1000;
 
+const giornoLocale = (ts) => { const d = new Date(ts); return isNaN(d) ? '' : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const aggiornatoOggi = (idx) => giornoLocale(idx.generato) === oggiISO();
+
 function testata(idx, ed, conIndietro = false) {
   const stale = idx.campionati.some(c => c.gironi.some(g => g.stale));
   const etichetta = ed ? idx.nome || idx.stagione : idx.stagione;
@@ -45,13 +48,14 @@ function testata(idx, ed, conIndietro = false) {
   return `<header class="testa${conIndietro ? ' con-indietro' : ''}">
     ${conIndietro ? `<button class="btn-indietro" data-indietro aria-label="Indietro">${icona('M15 18l-6-6 6-6')}</button>` : ''}
     <a href="${prefissaHash('#/partite', ed)}" class="marchio"><img src="icons/icon.svg" alt="" width="32" height="32"><span>Sporting <b>Live</b></span></a>
-    <div class="testa-dx"><div class="agg"><span>${esc(etichetta)}</span><span>agg. ${formattaOra(idx.generato)}</span>${stale ? '<span class="stale">dati parziali</span>' : ''}</div>
+    <div class="testa-dx"><div class="agg"><span>${esc(etichetta)}</span><span>agg. ${aggiornatoOggi(idx) ? formattaOra(idx.generato) : esc(formattaData(giornoLocale(idx.generato)))}</span>${stale ? '<span class="stale">dati parziali</span>' : ''}</div>
     <a href="#/cerca" data-no-prefisso class="icona-cerca" aria-label="Cerca${ed ? ' (stagione in corso)' : ''}">${icona('M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z M21 21l-4.3-4.3')}</a></div>
   </header>${fascia}`;
 }
 
 // Quinta voce solo se ci sono offerte valide, e solo nella stagione corrente (le offerte non hanno archivio).
 const tabAttive = (ed) => (!ed && vantaggi.offerte.length ? [...TAB, TAB_VANTAGGI] : TAB);
+const barra = (ed, attiva, vista) => `<nav class="tabbar" aria-label="Sezioni">${tabAttive(ed).map(([t, nome, d]) => `<a href="${prefissaHash(`#/${t}`, ed)}" class="${t === attiva ? 'attivo' : ''}"${t === attiva ? ` aria-current="${t === vista ? 'page' : 'true'}"` : ''}>${icona(d)}<span>${nome}</span></a>`).join('')}</nav>`;
 // Se il refresh fallisce restano le offerte già caricate (vantaggi parte da [] all'avvio).
 const caricaVantaggi = async () => { try { const v = await caricaJSON('vantaggi.json'); vantaggi = { offerte: (Array.isArray(v && v.offerte) ? v.offerte : []).filter(o => o && typeof o === 'object') }; } catch { /* tiene le precedenti */ } };
 
@@ -71,7 +75,14 @@ function sostituisci(h) {
   render();
 }
 
-const erroreHTML = (ed) => `<p class="vuoto">Dati non disponibili${navigator.onLine ? '' : ' (sei offline)'}. ${ed ? '<a href="#/partite" data-no-prefisso>Torna alla stagione in corso</a>' : '<a href="#/partite">Torna alle partite</a>'}</p>`;
+const riprovaHTML = '<p class="centro"><button class="riprova" data-riprova>Riprova</button></p>';
+const erroreHTML = (ed) => `<p class="vuoto">Dati non disponibili${navigator.onLine ? '' : ' (sei offline)'}. ${ed ? '<a href="#/partite" data-no-prefisso>Torna alla stagione in corso</a>' : '<a href="#/partite">Torna alle partite</a>'}</p>${riprovaHTML}`;
+// Titolo della scheda: quello della pagina, così cronologia e lettori di schermo dicono dove si è.
+const NOMI = { classifiche: 'Classifiche', giocatori: 'Giocatori', cerca: 'Cerca' };
+function titola(main, vista) {
+  const h = main.querySelector('h1')?.textContent.trim();
+  document.title = [...new Set([h, NOMI[vista], 'Sporting Live'].filter(Boolean))].join(' · ');
+}
 
 export async function render() {
   const id = ++renderId;
@@ -83,7 +94,7 @@ export async function render() {
     if (osservatore) { osservatore.disconnect(); osservatore = null; }
     document.body.classList.remove('intro');
     app.innerHTML = `${testata(indice, null)}<main><section class="card"><h3>Edizione non trovata</h3><p>L'edizione “${esc(ed)}” non esiste.</p><p><a href="#/partite" class="link-tap">Vai alla stagione in corso</a></p></section></main>
-      <nav class="tabbar">${tabAttive(null).map(([t, nome, d]) => `<a href="#/${t}">${icona(d)}<span>${nome}</span></a>`).join('')}</nav>`;
+      ${barra(null)}`;
     window.scrollTo(0, 0);
     return;
   }
@@ -95,6 +106,7 @@ export async function render() {
   const stato = history.state && typeof history.state === 'object' ? history.state : {};
   const passo = passoDa(stato, ultimoPasso);
   ultimoPasso = passo;
+  const cambiata = ultimoHash !== null && ultimoHash !== location.hash;
   ultimoHash = location.hash;
   datiMadre = null;
   history.replaceState({ ...stato, sl: passo }, '');   // subito: un tocco durante il caricamento non deve perdere il passo
@@ -138,9 +150,9 @@ export async function render() {
     return;
   }
   document.body.classList.remove('intro');
-  app.innerHTML = `${testata(idx, ed, mostraIndietro(rotta.vista, passo))}<main><div class="scheletro"></div></main>
-    <footer class="fonte">Dati: <a href="https://www.campionatisportingclub.it/" rel="noopener">campionatisportingclub.it</a> · Endas Venezia</footer>
-    <nav class="tabbar">${tabAttive(ed).map(([t, nome, d]) => `<a href="${prefissaHash(`#/${t}`, ed)}" class="${t === attiva ? 'attivo' : ''}">${icona(d)}<span>${nome}</span></a>`).join('')}</nav>`;
+  app.innerHTML = `${testata(idx, ed, mostraIndietro(rotta.vista, passo))}<main tabindex="-1"><div class="scheletro"></div></main>
+    <footer class="fonte">Dati: <a href="https://www.campionatisportingclub.it/" rel="noopener">campionatisportingclub.it</a> · Endas Venezia<br>Aggiornato ${esc(formattaData(giornoLocale(idx.generato)))}, ${formattaOra(idx.generato)}</footer>
+    ${barra(ed, attiva, rotta.vista)}`;
   const btnIndietro = app.querySelector('[data-indietro]');
   if (btnIndietro) btnIndietro.onclick = () => {
     if (passo > 0) { history.back(); return; }
@@ -157,7 +169,9 @@ export async function render() {
     indicatori(main);
     contatori(main);
     history.replaceState({ ...stato, sl: passo, contesto: fotografiaContesto(idx) }, '');
-    conta(rotta, indice.config);
+    titola(main, rotta.vista);
+    // il titolo può contenere il nome di un giocatore: alle statistiche va sempre quello generico
+    conta(rotta, indice.config, { document: { title: 'Sporting Live' } });
   } catch (e) {
     if (id !== renderId) return;
     history.replaceState({ ...stato, sl: passo }, '');
@@ -165,8 +179,11 @@ export async function render() {
     console.error(e);
   }
   window.scrollTo(0, 0);
+  // Cambiata pagina, tastiera e lettore di schermo ripartono dal contenuto e non dalla cima del documento.
+  if (cambiata && (!document.activeElement || document.activeElement === document.body)) main.focus({ preventScroll: true });
 }
 
+document.addEventListener('click', (e) => { if (e.target.closest('[data-riprova]')) { if (indice) render(); else avvia(); } });
 window.addEventListener('hashchange', () => { if (indice) render(); });
 // Tornare indietro tra voci con lo stesso hash (cambio di girone in Partite) fa scattare solo popstate.
 window.addEventListener('popstate', () => { if (indice && location.hash === ultimoHash) render(); });
@@ -190,7 +207,7 @@ async function avvia() {
     if (introDaMostrare() && /^(#\/?|#\/partite\/?)?$/.test(location.hash)) { history.replaceState(null, '', '#/intro'); }
     await render();
   } catch (e) {
-    app.innerHTML = '<p class="vuoto">Dati non disponibili, riprova più tardi.</p>';
+    app.innerHTML = `<p class="vuoto">Dati non disponibili${navigator.onLine ? '' : ' (sei offline)'}.</p>${riprovaHTML}`;
   }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }

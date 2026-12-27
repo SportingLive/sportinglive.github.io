@@ -24,10 +24,12 @@ test('madre in archivio mantiene il prefisso', () => {
   assert.equal(prefissaHash(madre('squadra', { girone: { slug: 'serie-a' } }), '2025-26'), '#/a/2025-26/classifiche/serie-a');
 });
 
-test('tasto visibile nei dettagli sempre, altrove solo se c\'è cronologia', () => {
+test('tasto visibile nei dettagli sempre, mai nelle voci della barra, altrove se c\'è cronologia', () => {
   assert.equal(mostraIndietro('partita', 0), true);
   assert.equal(mostraIndietro('partite', 0), false);
-  assert.equal(mostraIndietro('partite', 3), true);
+  assert.equal(mostraIndietro('partite', 3), false);
+  assert.equal(mostraIndietro('classifiche', 3), false);
+  assert.equal(mostraIndietro('cerca', 3), true);
   assert.equal(mostraIndietro('intro', 3), false);
 });
 
