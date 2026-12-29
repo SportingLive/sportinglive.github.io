@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-27T13:45:02+01:00",
+ "aggiornato": "2026-12-29T01:29:04+01:00",
  "idgirone": 425,
  "squadre": [
   {
@@ -2386,7 +2386,7 @@
    "id": 14802,
    "giornata": 26,
    "data": "2027-04-08",
-   "ora": "20:30",
+   "ora": "20:00",
    "casaId": 2538,
    "ospiteId": 2541,
    "golCasa": null,
