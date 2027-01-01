@@ -20876,12 +20876,6 @@
   }
  },
  "incompleti": [],
- "stale": {
-  "classifica.totale": "2026-12-30T21:34:59+01:00",
-  "partite": "2026-12-30T21:34:59+01:00"
- },
- "errori": [
-  "classifica.totale: GET fallita dopo 3 tentativi: https://www.campionatisportingclub.it/campionati0gironigiornatepartite_classifica.php?idgirone=422: HTTPSConnectionPool(host='www.campionatisportingclub.it', port=443): Read timed out. (read timeout=20)",
-  "partite: GET fallita dopo 3 tentativi: https://www.campionatisportingclub.it/campionati0gironigiornatepartite_calendario.php?idgirone=422: HTTPSConnectionPool(host='www.campionatisportingclub.it', port=443): Read timed out. (read timeout=20)"
- ]
+ "stale": {},
+ "errori": []
 }

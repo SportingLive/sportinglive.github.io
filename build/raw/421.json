@@ -20000,10 +20000,6 @@
   }
  },
  "incompleti": [],
- "stale": {
-  "partite": "2027-01-01T18:57:39+01:00"
- },
- "errori": [
-  "partite: GET fallita dopo 3 tentativi: https://www.campionatisportingclub.it/campionati0gironigiornatepartite_calendario.php?idgirone=421: HTTPSConnectionPool(host='www.campionatisportingclub.it', port=443): Read timed out. (read timeout=20)"
- ]
+ "stale": {},
+ "errori": []
 }
